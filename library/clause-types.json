@@ -379,13 +379,13 @@
         "=Substitution",
         "substitute space"
       ],
-      "tier": null,
+      "tier": 1,
       "draftTriggers": [],
       "massachusettsLaw": "",
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": null,
       "tierReason": "Either way: tier 1 if the landlord can move you without paying, tier 2 or 3 if it pays and finishes the new space first. The versions set this.",
-      "live": false
+      "live": true
     },
     {
       "id": "landlord-termination",

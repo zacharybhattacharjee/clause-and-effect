@@ -187,3 +187,7 @@ The sample's last unsorted piece is 21.1 Substitution (relocation, still a draft
 ## Step 17: fire and government taking split (12/1)
 
 Main page view (approved rows only), compared with Step 16c: the GBREB form is unchanged (30 sorted, 0 unsure, 1 not sorted; section 18 keeps both fire versions). Research build leases: 762 sorted, 15 unsure, 367 not sorted (was 758, 16, 370). No piece that was sorted stopped being sorted. The sample lease is unchanged in its counts (64, 2, 1). It now has 2 sections with an ask, not 3, because the fire ask no longer shows on section 14, Condemnation.
+
+## Step 18: final approvals (12/1)
+
+Live rows: 37 of 44 clause types, 21 of 51 versions, 8 of 25 asks. Main page view: the sample lease has 65 sorted, 2 unsure, 0 not sorted, and 6 asks. The GBREB form's sorting and advice are unchanged. Research build leases: 764 sorted, 15 unsure, 365 not sorted. Nothing that was sorted stopped being sorted.

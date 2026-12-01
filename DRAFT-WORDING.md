@@ -499,3 +499,28 @@ These already existed as drafts. On the sample lease they catch sections 18, 20,
 ## Fire and government taking (12/1)
 
 Approved by Zachary in chat on 12/1: the clause type name "Fire or other damage" (was "Fire, damage, or government taking") and the new clause type "Government taking", tier 1.
+
+## Final polish before the presentation (drafted 12/1)
+
+**Approved by Zachary in chat on 12/1**, all as drafted.
+
+### Four page lines (main page only, `content-round-two.json`)
+
+The round 1 page keeps its own wording in `content.json`, unchanged.
+
+| Field | Today | My draft |
+| --- | --- | --- |
+| `page.uploadIntro` | Choose your lease as a PDF. The tool pulls out the parts that matter most. It works with one common Boston lease: look for "Standard Form Commercial Lease" at the top of page 1. | Choose your lease as a PDF. The tool sorts its sections by what they could cost you. It works best with the Boston "Standard Form Commercial Lease", and it reads most other commercial leases too. |
+| `page.sampleNote` (new: shown in the notes at the top of each version, only for the sample) | (none) | This is a sample: a real lease a company filed publicly with the U.S. Securities and Exchange Commission. |
+| `page.readingSample` (new: while the sample loads) | Reading your lease. This can take a minute. | Opening the sample lease. |
+| `page.sampleError` (new: if the sample fails to load) | The tool couldn't read this file. If it's a scan or a photo, ask your landlord or broker for the original PDF. | The sample lease didn't open. Check your internet connection and try again. |
+
+### Advice for "Government taking" (new workbook rows)
+
+**Version** `taking-landlord-may-terminate` (Worst, tier 1 from its clause type)
+- Cue phrases: Landlord may ... terminate this Lease; either party may terminate
+- Plain-language sentence: If the government takes part of the property, the landlord can end your lease.
+
+**Ask** for that version
+- Short ask: A right to end the lease yourself if the space no longer works, and your own claim for moving costs
+- Short why: A taking can end your lease without any say from you.

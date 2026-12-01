@@ -43,8 +43,8 @@
       "legalWording": "Any notice under this Section shall be in addition to, and not in lieu of, any notice required by law.",
       "ownerBlanks": "",
       "nextStep": "Ask a lawyer what warning the law gives here, then propose the wording below.",
-      "status": "Draft (Claude)",
-      "live": false
+      "status": "Approved",
+      "live": true
     },
     {
       "version": "guaranty-unlimited",
@@ -103,8 +103,8 @@
       "legalWording": "Tenant shall pay Tenant's Proportionate Share of the amount by which Operating Expenses for each year exceed Operating Expenses for the Base Year.",
       "ownerBlanks": "",
       "nextStep": "Ask the landlord for last year's building costs, so you can see what you'd pay. If the clause can't change, ask for the fallback: a yearly limit.",
-      "status": "Draft (Claude)",
-      "live": false
+      "status": "Approved",
+      "live": true
     },
     {
       "version": "opex-includes-capital",
@@ -193,8 +193,8 @@
       "legalWording": "Landlord shall have no right to terminate this Lease in connection with any proposed assignment or sublease.",
       "ownerBlanks": "",
       "nextStep": "If the landlord keeps this right, ask that you can withdraw your request and keep the lease.",
-      "status": "Draft (Claude)",
-      "live": false
+      "status": "Approved",
+      "live": true
     },
     {
       "version": "transfer-tenant-stays-liable",
@@ -238,8 +238,8 @@
       "legalWording": "Landlord shall pay all of Tenant's reasonable costs of relocating, and Tenant shall not be required to move until the substitute premises are complete.",
       "ownerBlanks": "",
       "nextStep": "Also ask that the new space be similar in size and quality.",
-      "status": "Draft (Claude)",
-      "live": false
+      "status": "Approved",
+      "live": true
     },
     {
       "version": "termination-on-notice",
@@ -360,6 +360,21 @@
       "nextStep": "Decide the earliest year and the most you could pay to leave, then ask.",
       "status": "Draft (Claude)",
       "live": false
+    },
+    {
+      "version": "taking-landlord-may-terminate",
+      "askFor": "",
+      "fallback": "",
+      "shortAsk": "A right to end the lease yourself if the space no longer works, and your own claim for moving costs",
+      "shortWhy": "A taking can end your lease without any say from you.",
+      "plainAsk": "A right to end the lease yourself if the space no longer works, and your own claim for moving costs",
+      "softerAsk": "",
+      "why": "",
+      "legalWording": "",
+      "ownerBlanks": "",
+      "nextStep": "",
+      "status": "Approved",
+      "live": true
     }
   ]
 }
