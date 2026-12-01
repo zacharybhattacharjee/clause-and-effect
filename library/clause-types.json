@@ -447,30 +447,29 @@
     },
     {
       "id": "casualty-condemnation",
-      "name": "Fire, damage, or government taking",
+      "name": "Fire or other damage",
       "gbrebSection": "",
       "triggers": [
         "fire or other casualty",
         "damage or destruction",
         "damaged or destroyed",
         "untenantable",
-        "taking",
-        "eminent domain",
-        "condemnation",
         "=Casualty",
         "Casualty Damage",
         "Damage and Destruction",
         "Destruction and Restoration",
         "=Destruction",
         "Damage to Premises",
-        "Damage to Leased Premises"
+        "Damage to Leased Premises",
+        "^Fire",
+        "^Casualty"
       ],
       "tier": 1,
       "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 1,
-      "tierReason": "Can cost you the space (tier 1): after a fire or a government taking, the lease can end.",
+      "tierReason": "Can cost you the space (tier 1): after a fire or other damage, the lease can end.",
       "live": true
     },
     {
@@ -919,6 +918,23 @@
       "status": "Approved",
       "suggestedTier": 3,
       "tierReason": "Tier 3: rules and paperwork.",
+      "live": true
+    },
+    {
+      "id": "condemnation",
+      "name": "Government taking",
+      "gbrebSection": "",
+      "triggers": [
+        "taking",
+        "eminent domain",
+        "condemnation"
+      ],
+      "tier": 1,
+      "draftTriggers": [],
+      "massachusettsLaw": "",
+      "status": "Approved",
+      "suggestedTier": 1,
+      "tierReason": "Can cost you the space (tier 1): after a government taking, the lease can end.",
       "live": true
     }
   ]

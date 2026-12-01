@@ -8,7 +8,7 @@ A row is live when its status is Approved and, for clause types and versions, it
 
 | Sheet | Live | All rows |
 | --- | --- | --- |
-| Clause types | 35 | 43 |
+| Clause types | 36 | 44 |
 | Versions | 8 | 50 |
 | Warning phrases | 0 | 27 |
 | Asks | 3 | 24 |

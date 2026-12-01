@@ -250,18 +250,26 @@ function openVideo(opener) {
 
 // ---------- Pieces of a section ----------
 
+// "Section 13", or just "Exhibit B" for an attachment, whose number already
+// says what it is.
+function numberLabel(section) {
+  if (!section.number) return "";
+  return /^(Exhibit|Schedule|Rider|Addendum|Amendment)\b/.test(section.number)
+    ? section.number
+    : `${words.labels.section} ${section.number}`;
+}
+
 // "Section 13 · ASSIGNMENT – SUBLEASING". The text before the first
 // section, such as the lease's title, is "Start of the lease".
 function sectionRef(section) {
   if (!section.number && !section.heading) return words.labels.startOfLease;
-  const label = section.number ? `${words.labels.section} ${section.number}` : "";
-  return [label, section.heading].filter(Boolean).join(" · ");
+  return [numberLabel(section), section.heading].filter(Boolean).join(" · ");
 }
 
 // "Section 13", without the form's heading, for sections that have a plain
 // name. The text before the first section is "Start of the lease".
 function sectionNumber(section) {
-  return section.number ? `${words.labels.section} ${section.number}` : sectionRef(section);
+  return section.number ? numberLabel(section) : sectionRef(section);
 }
 
 const typeNames = (section) => section.matches.map((m) => m.type.name).filter(Boolean);
@@ -418,7 +426,12 @@ function summaryRow(section) {
   panel.append(links, text);
 
   const opener = toggle(sectionName(section), sectionName(section), panel, "summary-toggle");
-  opener.replaceChildren(make("span", "summary-name", sectionName(section)));
+  // Under a clause type's name, the lease's own heading in gray, so rows of
+  // the same type, such as several "Operating costs (CAM)", are told apart.
+  const name = make("span", "summary-name");
+  name.append(make("span", "summary-label", sectionName(section)));
+  if (typeNames(section).length) name.append(make("span", "summary-ref", sectionRef(section)));
+  opener.replaceChildren(name);
   if (hasFlag(section)) opener.append(make("span", "flag-mark", words.labels.flag));
   const heading = make("h3", "summary-heading");
   heading.append(opener);

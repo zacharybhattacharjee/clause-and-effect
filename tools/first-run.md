@@ -183,3 +183,7 @@ Approved in chat: the five new clause types (tiers 3, 3, 1, 3, 3), all proposed 
 | GBREB form, now | 31 | 30 | 0 | 1 |
 
 The sample's last unsorted piece is 21.1 Substitution (relocation, still a draft).
+
+## Step 17: fire and government taking split (12/1)
+
+Main page view (approved rows only), compared with Step 16c: the GBREB form is unchanged (30 sorted, 0 unsure, 1 not sorted; section 18 keeps both fire versions). Research build leases: 762 sorted, 15 unsure, 367 not sorted (was 758, 16, 370). No piece that was sorted stopped being sorted. The sample lease is unchanged in its counts (64, 2, 1). It now has 2 sections with an ask, not 3, because the fire ask no longer shows on section 14, Condemnation.
