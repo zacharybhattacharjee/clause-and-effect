@@ -618,7 +618,7 @@ body.reading .app-name {
   content: "▾";
 }
 
-.summary-toggle:hover .summary-name {
+.summary-toggle:hover .summary-label {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -630,6 +630,15 @@ body.reading .app-name {
 
 .summary-name {
   flex: 1;
+}
+
+/* The lease's own heading, in gray under the clause type's name. */
+.summary-ref {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--plum-muted);
 }
 
 .summary-detail {

@@ -495,3 +495,7 @@ These already existed as drafts. On the sample lease they catch sections 18, 20,
 - Landlord can end the lease early (`landlord-termination`)
 - Staying after the lease ends (`holdover`)
 - What you owe after a default (`damages`)
+
+## Fire and government taking (12/1)
+
+Approved by Zachary in chat on 12/1: the clause type name "Fire or other damage" (was "Fire, damage, or government taking") and the new clause type "Government taking", tier 1.

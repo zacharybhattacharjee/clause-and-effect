@@ -582,3 +582,10 @@ The SEC website only opens in the app's built-in browser, so the SEC runs happen
 1. **How complete?** (a) Every section sorted and named, using advice that already exists. Or (b) also new advice ("what to ask for") for the new types: parking, hazardous materials, holding over and the rest. That's much more wording for you to check. I recommend (a) for this draft.
 2. **Hold back 5 SEC leases** for an honest score? I recommend yes.
 3. **Draft types the sample needs approved:** signs, landlord can move you, landlord can end early, staying after the lease ends, and legal fees. Are you willing to review and approve these in 16c?
+
+### Step 17: Two fixes after Step 16 (12/1)
+
+Zachary's choices, given in chat:
+1. **Fire and government taking are two clause types.** "Fire, damage, or government taking" is now "Fire or other damage" (same ID, `casualty-condemnation`, so its two approved versions stay). The new "Government taking" type (`condemnation`, tier 1, Approved) takes the key words taking, eminent domain and condemnation. "^Fire" and "^Casualty" were added to the fire type, so the Boston form's section 18, "FIRE, CASUALTY – EMINENT DOMAIN", keeps its fire advice. The sample lease's section 14, Condemnation, no longer shows the fire ask.
+2. **Risk summary rows show the lease's own heading** in gray under the clause type's name, so several "Operating costs (CAM)" rows can be told apart. No new page text.
+3. Attachments read "Exhibit B", not "Section Exhibit B".
