@@ -598,3 +598,5 @@ Zachary approved in chat:
 - 12 draft versions and 4 draft asks the sample lease uses, plus a new version and ask for "Government taking".
 
 On the main page, the sample lease now has nothing in "couldn't sort" (65 sorted, 2 unsure) and 6 asks. The Boston form's advice is unchanged.
+- **Plain language on every sorted section (12/1).** Each clause type has a one-line plain-language summary (new "Plain-language summary" column on the Clause types sheet, 44 lines approved by Zachary). A section with no matching version shows its type's summary, so every sorted section in any uploaded lease has plain language. It says what that kind of section covers, not what a particular lease says. Sample lease: 67 of 67 sections. Boston form: 30 of 30 sorted sections.
+- **Loose cues removed (12/1, Zachary's OK).** "roof", "exterior walls" and "structural portions" no longer trigger "Good for you: the landlord fixes the roof…". In the sample they matched a tenant's repair list and a landlord duty the tenant pays for. Only "Landlord shall maintain, repair and replace" remains.

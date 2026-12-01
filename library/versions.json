@@ -864,10 +864,7 @@
       "id": "repairs-landlord-structural",
       "type": "repairs",
       "cues": [
-        "Landlord shall maintain, repair and replace",
-        "roof",
-        "exterior walls",
-        "structural portions"
+        "Landlord shall maintain, repair and replace"
       ],
       "example": "Landlord shall maintain, repair and replace the roof, exterior walls",
       "exampleSource": "Leivaditi et al. (2020) lease dataset, lease_930 (CC BY-NC 4.0)",

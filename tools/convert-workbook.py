@@ -135,7 +135,7 @@ def convert():
         "triggers": "Trigger phrases", "tier": "Tier (", "law": "Massachusetts law",
         "status": "Status", "notes": "Notes",
     }, optional={"suggestedTier": "Suggested tier", "tierReason": "Reason for the suggested tier",
-                 "proposedTriggers": "Proposed trigger phrases"}):
+                 "proposedTriggers": "Proposed trigger phrases", "summary": "Plain-language summary"}):
         if not r["id"]:
             problem("Clause types", r["_row"], "Row has no clause type ID, so it was skipped.")
             continue
@@ -145,6 +145,9 @@ def convert():
             # Claude's proposed trigger phrases. The page uses them only in
             # preview (?preview=1), until Zachary moves them to Trigger phrases.
             "draftTriggers": split_list(r["proposedTriggers"]),
+            # What this kind of section covers, in plain language. The page
+            # shows it on a section when no version of the type matches.
+            "summary": r["summary"],
             "massachusettsLaw": r["law"], "status": r["status"],
             # Claude's suggestion, for Zachary to review. The page never uses it as a tier.
             "suggestedTier": tier_value(r["suggestedTier"]), "tierReason": r["tierReason"],

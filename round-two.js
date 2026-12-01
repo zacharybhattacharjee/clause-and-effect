@@ -320,6 +320,11 @@ function meaning(section) {
     line.append(sentence(found.version.plain, found.numbers));
     box.append(line);
   }
+  // A clause type with no matching version still says, in plain language,
+  // what that kind of section covers, so every sorted section has one.
+  for (const match of section.matches) {
+    if (!match.versions.length && match.type.summary) box.append(make("p", "meaning-line", match.type.summary));
+  }
   return box.childNodes.length ? box : null;
 }
 
