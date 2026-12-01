@@ -589,3 +589,14 @@ Zachary's choices, given in chat:
 1. **Fire and government taking are two clause types.** "Fire, damage, or government taking" is now "Fire or other damage" (same ID, `casualty-condemnation`, so its two approved versions stay). The new "Government taking" type (`condemnation`, tier 1, Approved) takes the key words taking, eminent domain and condemnation. "^Fire" and "^Casualty" were added to the fire type, so the Boston form's section 18, "FIRE, CASUALTY – EMINENT DOMAIN", keeps its fire advice. The sample lease's section 14, Condemnation, no longer shows the fire ask.
 2. **Risk summary rows show the lease's own heading** in gray under the clause type's name, so several "Operating costs (CAM)" rows can be told apart. No new page text.
 3. Attachments read "Exhibit B", not "Section Exhibit B".
+
+### Step 18: Final polish before the presentation (12/1)
+
+Zachary approved in chat:
+- Four main-page lines in `content-round-two.json`: a new upload intro (no longer "only the Boston lease"), a note at the top of each version when the sample is open, and the sample's own loading and error lines. The round 1 page keeps its wording.
+- "Landlord can move you" at tier 1, so the sample's 21.1 sorts.
+- 12 draft versions and 4 draft asks the sample lease uses, plus a new version and ask for "Government taking".
+
+On the main page, the sample lease now has nothing in "couldn't sort" (65 sorted, 2 unsure) and 6 asks. The Boston form's advice is unchanged.
+- **Plain language on every sorted section (12/1).** Each clause type has a one-line plain-language summary (new "Plain-language summary" column on the Clause types sheet, 44 lines approved by Zachary). A section with no matching version shows its type's summary, so every sorted section in any uploaded lease has plain language. It says what that kind of section covers, not what a particular lease says. Sample lease: 67 of 67 sections. Boston form: 30 of 30 sorted sections.
+- **Loose cues removed (12/1, Zachary's OK).** "roof", "exterior walls" and "structural portions" no longer trigger "Good for you: the landlord fixes the roof…". In the sample they matched a tenant's repair list and a landlord duty the tenant pays for. Only "Landlord shall maintain, repair and replace" remains.

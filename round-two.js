@@ -17,6 +17,7 @@ let content = null;   // content.json: approved page wording
 let words = null;     // content-round-two.json: round 2 wording, some of it draft
 let library = null;   // the engine's library, made from the workbook
 let lease = null;     // the engine's reading of the uploaded lease
+let leaseIsSample = false; // true when the sample lease is showing
 let glossary = [];    // word meanings, from content.json and the library
 
 // ?preview=1 shows draft rows too, for checking wording before approving it.
@@ -319,6 +320,11 @@ function meaning(section) {
     line.append(sentence(found.version.plain, found.numbers));
     box.append(line);
   }
+  // A clause type with no matching version still says, in plain language,
+  // what that kind of section covers, so every sorted section has one.
+  for (const match of section.matches) {
+    if (!match.versions.length && match.type.summary) box.append(make("p", "meaning-line", match.type.summary));
+  }
   return box.childNodes.length ? box : null;
 }
 
@@ -466,6 +472,8 @@ function groupsFor(version) {
 
 function versionNotes(version) {
   const notes = make("div", "version-notes");
+  // The sample lease says what it is, so no one takes it for their own.
+  if (leaseIsSample) notes.append(make("p", "sample-note", words.page.sampleNote));
   notes.append(make("p", "governs-note", content.page.governsSample), make("p", "", content.page.youMeans));
   // Every version says that any term can be asked about, not only the
   // flagged ones.
@@ -953,20 +961,22 @@ function renderUploadScreen() {
   sample.type = "button";
   sample.id = "sample-button";
 
-  // Reads a lease, from an upload or the sample, then shows it.
-  const open = async (read) => {
+  // Reads a lease, from an upload or the sample, then shows it. The sample
+  // has its own loading and error lines, since it isn't the tester's lease.
+  const open = async (read, isSample) => {
     error.textContent = "";
-    status.textContent = page.reading;
+    status.textContent = isSample ? words.page.readingSample : page.reading;
     choose.disabled = true;
     sample.disabled = true;
     try {
       lease = await read();
+      leaseIsSample = isSample;
       status.textContent = "";
       showSplash();
     } catch (problem) {
       console.error("The lease could not be read.", problem);
       status.textContent = "";
-      error.textContent = page.error;
+      error.textContent = isSample ? words.page.sampleError : page.error;
     } finally {
       choose.disabled = false;
       sample.disabled = false;
@@ -976,14 +986,14 @@ function renderUploadScreen() {
   input.addEventListener("change", () => {
     const file = input.files[0];
     input.value = "";
-    if (file) open(() => readLease(file));
+    if (file) open(() => readLease(file), false);
   });
-  sample.addEventListener("click", () => open(readSampleLease));
+  sample.addEventListener("click", () => open(readSampleLease, true));
 
   const card = make("div", "upload-card");
   const buttons = make("div", "upload-buttons");
   buttons.append(choose, sample);
-  card.append(make("h2", "upload-title", page.uploadTitle), make("p", "upload-intro", page.uploadIntro), buttons,
+  card.append(make("h2", "upload-title", page.uploadTitle), make("p", "upload-intro", words.page.uploadIntro), buttons,
     make("p", "privacy-note", page.privacyNote), status, error, input);
   screen.replaceChildren(card);
 }

@@ -124,11 +124,11 @@
       "numbers": [],
       "rating": "Worst",
       "tier": 1,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "The default clause itself is tier 1: it decides when the landlord can end the lease.",
       "effectiveTier": 1,
-      "live": false
+      "live": true
     },
     {
       "id": "guaranty-unlimited",
@@ -310,11 +310,11 @@
       ],
       "rating": "Middle",
       "tier": 1,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "No cap (tier 1): increases come from the landlord's costs, not from anything unusual you do.",
       "effectiveTier": 1,
-      "live": false
+      "live": true
     },
     {
       "id": "opex-full-share",
@@ -331,11 +331,11 @@
       ],
       "rating": "Worst",
       "tier": 1,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "No cap (tier 1): your share of all building costs, which come from running the building.",
       "effectiveTier": 1,
-      "live": false
+      "live": true
     },
     {
       "id": "opex-capped",
@@ -353,11 +353,11 @@
       ],
       "rating": "Best",
       "tier": 2,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 2,
       "tierReason": "Costs money, but capped (tier 2).",
       "effectiveTier": 2,
-      "live": false
+      "live": true
     },
     {
       "id": "opex-cap-carryforward",
@@ -493,11 +493,11 @@
       "numbers": [],
       "rating": "Worst",
       "tier": 1,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "Can cost you the space (tier 1).",
       "effectiveTier": 1,
-      "live": false
+      "live": true
     },
     {
       "id": "transfer-tenant-stays-liable",
@@ -573,11 +573,11 @@
       "numbers": [],
       "rating": "Middle",
       "tier": null,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": null,
       "tierReason": "Either way: tier 2 if the move costs you sales, tier 3 if the landlord's paying for the move covers it.",
-      "effectiveTier": null,
-      "live": false
+      "effectiveTier": 1,
+      "live": true
     },
     {
       "id": "relocation-cost-unstated",
@@ -592,11 +592,11 @@
       "numbers": [],
       "rating": "Worst",
       "tier": 1,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "No cap (tier 1): the landlord's decision to move you sets moving costs, and the lease doesn't say who pays.",
       "effectiveTier": 1,
-      "live": false
+      "live": true
     },
     {
       "id": "relocation-or-lease-ends",
@@ -637,7 +637,7 @@
       "status": "Draft (Claude)",
       "suggestedTier": null,
       "tierReason": "Either way: it limits how often you can be moved, but doesn't say who pays the move.",
-      "effectiveTier": null,
+      "effectiveTier": 1,
       "live": false
     },
     {
@@ -653,11 +653,11 @@
       "numbers": [],
       "rating": "Best",
       "tier": null,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": null,
       "tierReason": "Either way: it says when you move, but not who pays for it.",
-      "effectiveTier": null,
-      "live": false
+      "effectiveTier": 1,
+      "live": true
     },
     {
       "id": "termination-on-notice",
@@ -677,11 +677,11 @@
       ],
       "rating": "Worst",
       "tier": 1,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "Can cost you the space (tier 1).",
       "effectiveTier": 1,
-      "live": false
+      "live": true
     },
     {
       "id": "termination-with-payment",
@@ -697,11 +697,11 @@
       "numbers": [],
       "rating": "Middle",
       "tier": 1,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "Can cost you the space (tier 1), even with some money back.",
       "effectiveTier": 1,
-      "live": false
+      "live": true
     },
     {
       "id": "deposit-top-up",
@@ -816,11 +816,11 @@
       "numbers": [],
       "rating": "Best",
       "tier": 3,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 3,
       "tierReason": "Rules and paperwork (tier 3): a move-out rule that protects you.",
       "effectiveTier": 3,
-      "live": false
+      "live": true
     },
     {
       "id": "surrender-remove-designated",
@@ -864,10 +864,7 @@
       "id": "repairs-landlord-structural",
       "type": "repairs",
       "cues": [
-        "Landlord shall maintain, repair and replace",
-        "roof",
-        "exterior walls",
-        "structural portions"
+        "Landlord shall maintain, repair and replace"
       ],
       "example": "Landlord shall maintain, repair and replace the roof, exterior walls",
       "exampleSource": "Leivaditi et al. (2020) lease dataset, lease_930 (CC BY-NC 4.0)",
@@ -875,11 +872,11 @@
       "numbers": [],
       "rating": "Best",
       "tier": 3,
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 3,
       "tierReason": "Rules and paperwork (tier 3): the landlord handles the big repairs.",
       "effectiveTier": 3,
-      "live": false
+      "live": true
     },
     {
       "id": "repairs-landlord-self-help",
@@ -999,6 +996,25 @@
       "tierReason": "Costs money that can be calculated (tier 2): the rest of the rent after you close.",
       "effectiveTier": 2,
       "live": false
+    },
+    {
+      "id": "taking-landlord-may-terminate",
+      "type": "condemnation",
+      "cues": [
+        "Landlord may ... terminate this Lease",
+        "either party may terminate"
+      ],
+      "example": "",
+      "exampleSource": "",
+      "plain": "If the government takes part of the property, the landlord can end your lease.",
+      "numbers": [],
+      "rating": "Worst",
+      "tier": null,
+      "status": "Approved",
+      "suggestedTier": 1,
+      "tierReason": "Can cost you the space (tier 1): after a taking, the lease can end.",
+      "effectiveTier": 1,
+      "live": true
     },
     {
       "id": "default-landlord-remedies",

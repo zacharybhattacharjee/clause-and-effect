@@ -305,6 +305,12 @@ body.reading .app-name {
   margin-bottom: 8px;
 }
 
+/* "This is a sample…": shown first, only when the sample lease is open. */
+.sample-note {
+  color: var(--plum);
+  font-weight: 600;
+}
+
 .flag-line {
   color: var(--plum);
   font-weight: 600;

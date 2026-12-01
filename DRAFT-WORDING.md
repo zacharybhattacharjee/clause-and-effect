@@ -499,3 +499,81 @@ These already existed as drafts. On the sample lease they catch sections 18, 20,
 ## Fire and government taking (12/1)
 
 Approved by Zachary in chat on 12/1: the clause type name "Fire or other damage" (was "Fire, damage, or government taking") and the new clause type "Government taking", tier 1.
+
+## Final polish before the presentation (drafted 12/1)
+
+**Approved by Zachary in chat on 12/1**, all as drafted.
+
+### Four page lines (main page only, `content-round-two.json`)
+
+The round 1 page keeps its own wording in `content.json`, unchanged.
+
+| Field | Today | My draft |
+| --- | --- | --- |
+| `page.uploadIntro` | Choose your lease as a PDF. The tool pulls out the parts that matter most. It works with one common Boston lease: look for "Standard Form Commercial Lease" at the top of page 1. | Choose your lease as a PDF. The tool sorts its sections by what they could cost you. It works best with the Boston "Standard Form Commercial Lease", and it reads most other commercial leases too. |
+| `page.sampleNote` (new: shown in the notes at the top of each version, only for the sample) | (none) | This is a sample: a real lease a company filed publicly with the U.S. Securities and Exchange Commission. |
+| `page.readingSample` (new: while the sample loads) | Reading your lease. This can take a minute. | Opening the sample lease. |
+| `page.sampleError` (new: if the sample fails to load) | The tool couldn't read this file. If it's a scan or a photo, ask your landlord or broker for the original PDF. | The sample lease didn't open. Check your internet connection and try again. |
+
+### Advice for "Government taking" (new workbook rows)
+
+**Version** `taking-landlord-may-terminate` (Worst, tier 1 from its clause type)
+- Cue phrases: Landlord may ... terminate this Lease; either party may terminate
+- Plain-language sentence: If the government takes part of the property, the landlord can end your lease.
+
+**Ask** for that version
+- Short ask: A right to end the lease yourself if the space no longer works, and your own claim for moving costs
+- Short why: A taking can end your lease without any say from you.
+
+## Plain-language line for every clause type (drafted 12/1)
+
+**Approved by Zachary in chat on 12/1**, all 44 as drafted.
+
+Shown on a section when no specific version matches it, so every section the tool sorts gets plain language, in any uploaded lease. Each line says what that kind of section covers. It doesn't claim what a particular lease says. Goes in a new workbook column, "Plain-language summary", on the Clause types sheet.
+
+| Clause type | My draft |
+| --- | --- |
+| Base rent and increases | Says how much rent you pay, when it's due, and when it goes up. |
+| Real estate taxes | Says whether you pay part of the property's real estate taxes, and how your share is worked out. |
+| Operating costs (CAM) | Says whether you pay part of the cost of running the building, such as cleaning, repairs, and snow removal. |
+| Late fees and interest | Says what extra you owe if a payment is late, such as a fee or interest. |
+| Security deposit | Says how much money you leave with the landlord as security, and when you get it back. |
+| Length of lease and renewal | Says when the lease starts and ends, and whether you can stay longer. |
+| What you can use the space for | Says what kind of business you're allowed to run in the space. |
+| Exclusive right to sell | Says whether the landlord can rent nearby space to a business that competes with yours. |
+| Condition at move-in | Says what shape the space is in when you move in, and who pays to get it ready. |
+| Repairs and maintenance | Says who fixes and pays for what: inside the space, the building systems, the roof, and the walls. |
+| Changes to the space | Says whether you need the landlord's OK to change the space, and who owns the changes. |
+| Selling the business or subletting | Says whether you can pass the lease to a buyer of your business, or rent part of the space to someone else. |
+| Insurance you must carry | Says what insurance you must buy, and how much coverage you need. |
+| Covering the landlord's losses | Says when you must pay the landlord's losses or legal costs if someone makes a claim. |
+| What counts as breaking the lease | Says what counts as breaking the lease, and how much time you get to fix it. |
+| What you owe after a default | Says what you can owe the landlord after you break the lease, sometimes for the rest of the term. |
+| Personal guaranty | Says whether you're personally responsible if the business can't pay. |
+| Landlord can move you | Says whether the landlord can move your business to a different space. |
+| Landlord can end the lease early | Says whether the landlord can end the lease early, for example to sell or rebuild. |
+| Landlord entering your space | Says when the landlord can come into your space, and how much notice you get. |
+| Signs | Says what signs you can put up, and who has to approve them. |
+| Fire or other damage | Says what happens if a fire or other damage makes the space hard to use: repairs, rent, and whether the lease can end. |
+| Staying after the lease ends | Says what you owe if you stay after the lease ends, often more than your usual rent. |
+| Move-out duties | Says what shape you must leave the space in when you move out, and what you must remove. |
+| Lender paperwork | Says how your lease ranks against the landlord's mortgage, and what forms you must sign for a lender or buyer. |
+| How notices must be sent | Says how official notices must be sent, and where. |
+| Legal fees | Says who pays the lawyers' fees if there's a dispute. |
+| Giving up a jury trial | Says whether you give up a jury trial, or must settle disputes another way. |
+| Your right to end early | Says whether you can end the lease early, and what it costs. |
+| Utilities and service outages | Says who pays for electricity, water, heat, and other services, and what happens if they stop. |
+| Right to more space or to buy | Says whether you get the first chance at more space, or at buying the property. |
+| Riders and changes to the lease | Adds to or changes terms in the main lease. |
+| Limits on what the landlord owes you | Limits what you can collect from the landlord if something goes wrong. |
+| Delays no one can control | Says who is excused from the lease's deadlines when something outside anyone's control happens, like a storm. |
+| The real estate broker | Says which real estate brokers were involved, and who pays them. |
+| Following laws and local rules | Says who must follow building codes and other laws, and who pays to meet them. |
+| Uses that raise the building's insurance | Says you can't run your business in a way that raises the building's insurance, or that you pay the increase. |
+| Increases tied to inflation | Says how your rent goes up with inflation, measured by a price index. |
+| The space you're renting | Describes the space you're renting: where it is, how big it is, and your share of the building. |
+| Parking | Says where you, your staff, and your customers can park, and whether it costs extra. |
+| Hazardous materials | Says what you can't bring into the space, such as chemicals, and who pays to clean up. |
+| Building rules | Points to the building's rules, which you must follow and which the landlord can usually change. |
+| Other standard terms | Standard terms about how the lease is read, signed, and enforced. |
+| Government taking | Says what happens if the government takes the property for public use, and whether the lease ends. |

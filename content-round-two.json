@@ -30,7 +30,11 @@
     "splash.videoOr"
   ],
   "page": {
-    "draftNote": "Test version. Some wording on this page is still a draft."
+    "draftNote": "Test version. Some wording on this page is still a draft.",
+    "uploadIntro": "Choose your lease as a PDF. The tool sorts its sections by what they could cost you. It works best with the Boston \"Standard Form Commercial Lease\", and it reads most other commercial leases too.",
+    "sampleNote": "This is a sample: a real lease a company filed publicly with the U.S. Securities and Exchange Commission.",
+    "readingSample": "Opening the sample lease.",
+    "sampleError": "The sample lease didn't open. Check your internet connection and try again."
   },
   "splash": {
     "title": "How this works",
