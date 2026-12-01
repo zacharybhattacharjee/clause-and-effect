@@ -11,9 +11,14 @@
         "Minimum Rent",
         "Fixed Rent",
         "rent adjustment",
-        "rent at the rate of"
+        "rent at the rate of",
+        "=Rent",
+        "Payment of Rent",
+        "Basic Rent",
+        "Rent Adjustments"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -32,6 +37,7 @@
         "Tenant's share of taxes"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 1,
@@ -47,9 +53,15 @@
         "Operating Costs",
         "operating cost",
         "Common Area Maintenance",
-        "CAM"
+        "CAM",
+        "Additional Rent",
+        "Net Lease",
+        "=Audit",
+        "Tenant Audit",
+        "Expense Statement"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 1,
@@ -65,9 +77,15 @@
         "overdue",
         "interest at the rate of",
         "service charge",
-        "past due"
+        "past due",
+        "=Late Payment",
+        "=Late Payments",
+        "Delinquent",
+        "Delinquent Payment",
+        "Handling Charge"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "Residential deposit and late-fee rules (c. 186, § 15B) don't cover commercial leases. Verify scope.",
       "status": "Approved",
       "suggestedTier": 2,
@@ -86,6 +104,7 @@
         "original amount"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "Residential deposit and late-fee rules (c. 186, § 15B) don't cover commercial leases. Verify scope.",
       "status": "Approved",
       "suggestedTier": 2,
@@ -103,9 +122,13 @@
         "option to extend",
         "renewal",
         "Extension Term",
-        "Option Period"
+        "Option Period",
+        "option to renew",
+        "Extension Option",
+        "Renewal Option"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -124,6 +147,7 @@
         "for no other purpose"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 3,
@@ -140,6 +164,7 @@
         "competing business"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": 3,
@@ -155,9 +180,13 @@
         "condition of the Premises",
         "condition of premises",
         "Landlord's Work",
-        "Tenant's Work"
+        "Tenant's Work",
+        "Work Letter",
+        "condition of leased space",
+        "Acceptance of Premises"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 1,
@@ -180,9 +209,14 @@
         "HVAC",
         "structural",
         "roof",
-        "exterior walls"
+        "exterior walls",
+        "good working order",
+        "good condition and repair",
+        "repair and maintenance",
+        "necessary repairs"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "c. 186, § 19 repair duty after notice of unsafe condition; applied to a commercial lease (Bishop v. TES Realty Trust, 2011). Verify.",
       "status": "Approved",
       "suggestedTier": null,
@@ -197,9 +231,13 @@
         "alterations",
         "improvements",
         "additions",
-        "Landlord's prior written consent"
+        "Landlord's prior written consent",
+        "mechanic's lien",
+        "mechanics' lien",
+        "mechanics lien"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 3,
@@ -221,6 +259,7 @@
         "recapture"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -239,6 +278,7 @@
         "waiver of subrogation"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 2,
@@ -253,9 +293,11 @@
         "indemnify",
         "indemnification",
         "hold harmless",
-        "defend"
+        "defend",
+        "=Indemnity"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "c. 186, § 15 voids clauses making the tenant cover the landlord's own negligence; applied to commercial leases (Norfolk & Dedham v. Morrison, 2010). Get full cite, KeyCite.",
       "status": "Approved",
       "suggestedTier": 1,
@@ -272,9 +314,13 @@
         "cure",
         "fails to pay",
         "re-enter",
-        "terminate this Lease"
+        "terminate this Lease",
+        "=Bankruptcy",
+        "Bankruptcy of Tenant",
+        "confession of judgment"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "275 Washington St. Corp. v. Hudson River Int'l (SJC 2013): remedy clause read literally. Get full cite, KeyCite.",
       "status": "Approved",
       "suggestedTier": 1,
@@ -290,14 +336,18 @@
         "balance of the Term",
         "deficiency",
         "liquidated damages",
-        "reletting"
+        "reletting",
+        "=Remedies",
+        "Landlord's Remedies",
+        "Remedies of Landlord"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "275 Washington St. Corp. v. Hudson River Int'l (SJC 2013): remedy clause read literally. Get full cite, KeyCite.",
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 2,
       "tierReason": "Costs money that can be calculated (tier 2): the rent for the rest of the term. No cap doesn't count, since it only follows a default.",
-      "live": false
+      "live": true
     },
     {
       "id": "personal-guaranty",
@@ -311,6 +361,7 @@
         "jointly and severally"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": 1,
@@ -324,9 +375,12 @@
       "triggers": [
         "relocate",
         "relocation",
-        "substitute premises"
+        "substitute premises",
+        "=Substitution",
+        "substitute space"
       ],
       "tier": null,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": null,
@@ -345,11 +399,12 @@
         "terminate this Lease upon"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 1,
       "tierReason": "Can cost you the space (tier 1).",
-      "live": false
+      "live": true
     },
     {
       "id": "access",
@@ -359,9 +414,14 @@
         "enter the Premises",
         "access",
         "inspect",
-        "show the Premises"
+        "show the Premises",
+        "Right of Entry",
+        "Entry by Landlord",
+        "=Inspection",
+        "=Entry"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 3,
@@ -378,11 +438,12 @@
         "storefront"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 3,
       "tierReason": "Rules and paperwork (tier 3): what signs you may put up.",
-      "live": false
+      "live": true
     },
     {
       "id": "casualty-condemnation",
@@ -395,9 +456,17 @@
         "untenantable",
         "taking",
         "eminent domain",
-        "condemnation"
+        "condemnation",
+        "=Casualty",
+        "Casualty Damage",
+        "Damage and Destruction",
+        "Destruction and Restoration",
+        "=Destruction",
+        "Damage to Premises",
+        "Damage to Leased Premises"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 1,
@@ -411,14 +480,16 @@
       "triggers": [
         "holdover",
         "hold over",
-        "remain in possession"
+        "remain in possession",
+        "holding over"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
-      "status": "Draft (Claude)",
+      "status": "Approved",
       "suggestedTier": 2,
       "tierReason": "Costs money that can be calculated (tier 2): a set rent, often higher, if you stay after the lease ends.",
-      "live": false
+      "live": true
     },
     {
       "id": "surrender",
@@ -434,6 +505,7 @@
         "expiration or termination"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -452,9 +524,11 @@
         "SNDA",
         "estoppel certificate",
         "attornment",
-        "non-disturbance"
+        "non-disturbance",
+        "Mortgagee Protection"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -472,6 +546,7 @@
         "address for notices"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 3,
@@ -486,9 +561,13 @@
         "attorneys' fees",
         "legal fees",
         "costs of collection",
-        "costs of enforcement"
+        "costs of enforcement",
+        "attorney fees",
+        "attorneys fees",
+        "attorney's fees"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": 2,
@@ -502,9 +581,13 @@
       "triggers": [
         "waive trial by jury",
         "jury trial",
-        "waiver of jury"
+        "waiver of jury",
+        "waiver of trial by jury",
+        "=Arbitration",
+        "Arbitration of Disputes"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": 3,
@@ -522,6 +605,7 @@
         "right to terminate"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": 3,
@@ -542,6 +626,7 @@
         "failure to furnish"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -561,6 +646,7 @@
         "option to purchase"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": 3,
@@ -579,6 +665,7 @@
         "in the event of any conflict"
       ],
       "tier": null,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Draft (Claude)",
       "suggestedTier": null,
@@ -594,9 +681,14 @@
         "liability of landlord",
         "landlord's liability",
         "limitation of landlord's liability",
-        "no owner of the property"
+        "no owner of the property",
+        "Sale by Landlord",
+        "Landlord Transfers",
+        "Transfer of Landlord's Interest",
+        "Definition of Landlord"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -615,6 +707,7 @@
         "unavoidable delays"
       ],
       "tier": 2,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 1,
@@ -633,6 +726,7 @@
         "real estate broker"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 3,
@@ -650,6 +744,7 @@
         "by-law or ordinance"
       ],
       "tier": 3,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": 3,
@@ -666,9 +761,11 @@
         "extra insurance premiums",
         "increase the rate of insurance",
         "rate of fire insurance",
-        "increase in insurance premiums"
+        "increase in insurance premiums",
+        "premium increases"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
@@ -687,10 +784,141 @@
         "cost of living"
       ],
       "tier": 1,
+      "draftTriggers": [],
       "massachusettsLaw": "",
       "status": "Approved",
       "suggestedTier": null,
       "tierReason": "",
+      "live": true
+    },
+    {
+      "id": "premises",
+      "name": "The space you're renting",
+      "gbrebSection": "",
+      "triggers": [
+        "=Premises",
+        "=Leased Premises",
+        "=Demised Premises",
+        "Lease of Premises",
+        "Demise of Premises",
+        "Description of Premises",
+        "Description of Leased Premises",
+        "Description of Property",
+        "rentable square feet",
+        "Rentable Area",
+        "site plan",
+        "floor plan",
+        "=Project"
+      ],
+      "tier": 3,
+      "draftTriggers": [],
+      "massachusettsLaw": "",
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "Either way: the size of the space sets the rent and your share of shared costs, which can be worked out from the lease (tier 2), but most of this section only describes the space (tier 3).",
+      "live": true
+    },
+    {
+      "id": "parking",
+      "name": "Parking",
+      "gbrebSection": "",
+      "triggers": [
+        "Parking",
+        "parking spaces",
+        "parking area",
+        "parking facilities"
+      ],
+      "tier": 3,
+      "draftTriggers": [],
+      "massachusettsLaw": "",
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "Either way: if the lease charges for parking, the cost is limited and can be worked out (tier 2); if parking comes with the space, it's rules (tier 3).",
+      "live": true
+    },
+    {
+      "id": "hazardous-materials",
+      "name": "Hazardous materials",
+      "gbrebSection": "",
+      "triggers": [
+        "Hazardous Materials",
+        "Hazardous Substances",
+        "hazardous waste",
+        "Environmental",
+        "environmental laws",
+        "toxic"
+      ],
+      "tier": 1,
+      "draftTriggers": [],
+      "massachusettsLaw": "",
+      "status": "Approved",
+      "suggestedTier": 1,
+      "tierReason": "Tier 1: cleanup costs have no limit, and they can come from employees, contractors or visitors, not only from the owner's own choices.",
+      "live": true
+    },
+    {
+      "id": "building-rules",
+      "name": "Building rules",
+      "gbrebSection": "",
+      "triggers": [
+        "^Rules and Regulations",
+        "^Building Rules",
+        "=Rules"
+      ],
+      "tier": 3,
+      "draftTriggers": [],
+      "massachusettsLaw": "",
+      "status": "Approved",
+      "suggestedTier": 3,
+      "tierReason": "Tier 3: rules and paperwork.",
+      "live": true
+    },
+    {
+      "id": "general-terms",
+      "name": "Other standard terms",
+      "gbrebSection": "",
+      "triggers": [
+        "=Miscellaneous",
+        "^Miscellaneous Provisions",
+        "^General Provisions",
+        "^Other Provisions",
+        "^Counterparts",
+        "^Confidentiality",
+        "^Non-Waiver",
+        "^No Waiver",
+        "^Nonwaiver",
+        "=Waiver",
+        "=Waivers",
+        "^Governing Law",
+        "^Choice of Law",
+        "^Severability",
+        "^Partial Invalidity",
+        "^Entire Agreement",
+        "^Successors and Assigns",
+        "=Successors",
+        "^Binding Effect",
+        "^Captions",
+        "=Headings",
+        "^Time of Essence",
+        "^Time is of the Essence",
+        "=Time",
+        "^Quiet Enjoyment",
+        "=Recording",
+        "^Memorandum of Lease",
+        "=Survival",
+        "^Financial Statements",
+        "=Definitions",
+        "=Parties",
+        "^Corporate Authority",
+        "^Cumulative Remedies",
+        "=Consent"
+      ],
+      "tier": 3,
+      "draftTriggers": [],
+      "massachusettsLaw": "",
+      "status": "Approved",
+      "suggestedTier": 3,
+      "tierReason": "Tier 3: rules and paperwork.",
       "live": true
     }
   ]

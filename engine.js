@@ -52,10 +52,12 @@ const LeaseEngine = (() => {
   }
 
   // Keeps only what the page may show: live rows, or every row in preview.
+  // In preview, clause types also use Claude's proposed trigger phrases.
   function usableRows(library, preview) {
     const keep = (rows) => (preview ? rows : rows.filter((row) => row.live));
+    const withDrafts = (type) => ({ ...type, triggers: [...type.triggers, ...(type.draftTriggers || [])] });
     return {
-      types: keep(library.types),
+      types: preview ? keep(library.types).map(withDrafts) : keep(library.types),
       versions: keep(library.versions),
       asks: keep(library.asks),
     };
@@ -93,14 +95,25 @@ const LeaseEngine = (() => {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  // A pattern for a phrase as whole words, with any spacing between them.
-  // The first group checks the character before the phrase.
-  function phrasePattern(phrase) {
-    return forMatching(phrase).split(" ").map(escapeForPattern).join("\\s+");
+  // A trigger phrase also matches with each word in its plural or singular
+  // form: "estoppel certificate" finds "Estoppel Certificates", and
+  // "Operating Expenses" finds "Operating Expense Reconciliation" (11/30).
+  // Only plain words of 3 or more letters change, so "as is" stays as is.
+  function wordForms(word) {
+    if (!/^[a-z]{3,}$/.test(word)) return escapeForPattern(word);
+    if (word.endsWith("ss")) return `${word}(?:es)?`;                            // access, accesses
+    if (word.length >= 5 && word.endsWith("ies")) return `${word.slice(0, -3)}(?:ies|y)`; // utilities, utility
+    if (word.length >= 4 && word.endsWith("es")) return `${word.slice(0, -2)}(?:es|e)?`;  // taxes, tax; expenses, expense
+    if (word.length >= 4 && word.endsWith("s")) return `${word.slice(0, -1)}s?`;          // brokers, broker
+    if (/[^aeiou]y$/.test(word)) return `${word.slice(0, -1)}(?:y|ies)`;                 // liability, liabilities
+    return /(?:s|x|z|ch|sh)$/.test(word) ? `${word}(?:es)?` : `${word}s?`;              // sign, signs
   }
 
-  function wholePhrase(phrase) {
-    return new RegExp(`(^|[^\\w-])(${phrasePattern(phrase)})(?![\\w-])`);
+  // A pattern for a trigger phrase as whole words, with any spacing between
+  // them. The first group checks the character before the phrase.
+  function triggerPattern(trigger) {
+    const words = forMatching(trigger).split(" ").map(wordForms).join("\\s+");
+    return new RegExp(`(^|[^\\w-])(${words})(?![\\w-])`, "g");
   }
 
   // A number as leases write it: "10", "$3,000.00", "5%", or words with the
@@ -212,6 +225,8 @@ const LeaseEngine = (() => {
     /^(?:(?:section|article|§)\s*)?(\d{1,3}(?:\.\d{1,2}){0,2}|[ivxlc]{1,6})(?:[.)]\s*|\s+)([A-Z][^.:]{1,90}?)(?:[.:](?:\s+|$)|$)(.*)$/i;
   const ARTICLE_ALONE = /^(?:ARTICLE|Article)\s+([IVXLC]{1,6}|\d{1,3})\.?\s*$/; // "ARTICLE 5", heading on the next line
   const ATTACHMENT_START = /^(RIDER|EXHIBIT|ADDENDUM|AMENDMENT|SCHEDULE)\b\s*([A-Z0-9-]*)[.:]?\s*(.*)$/;
+  const WHOLE_ATTACHMENT = /^(EXHIBIT|SCHEDULE)$/;
+  const LATER_PART = /\b(AMENDMENT|ADDENDUM|RIDER)\b/;
   const TABLE_OF_CONTENTS_LINE = /(\.{4,}|\s{3,})\s*\d{1,3}\s*$/;
 
   // Whole lines of a printed form's footer: its copyright notice and the
@@ -287,6 +302,23 @@ const LeaseEngine = (() => {
     let headingLine = null; // the last margin line added to a heading
     let inParentheses = false;
     let awaitingHeading = false; // just after "ARTICLE 5" on its own line
+    // Inside an attachment, such as an exhibit of sign rules, numbered items
+    // are part of the attachment, not new sections of the lease (11/30).
+    let inAttachment = false;
+    let awaitingTitle = false; // just after "EXHIBIT C" on its own line
+    let seenNumberedSection = false;
+    // Headings seen outside attachments. Some leases put an exhibit between
+    // the table of contents and the lease itself, so a heading seen before,
+    // or "ARTICLE" on its own line, means the lease has started again.
+    // A table of contents may end each heading with its page number, such
+    // as "TERM 19", so headings are compared without one.
+    const mainHeadings = new Set();
+    const headingKey = (heading) => forMatching(heading).replace(/[\s.]+\d{1,3}$/, "");
+    const restartsLease = (text) => {
+      if (ARTICLE_ALONE.test(text)) return true;
+      const inline = INLINE_START.exec(text);
+      return Boolean(inline && looksLikeHeading(inline[2], !inline[3].trim()) && mainHeadings.has(headingKey(inline[2])));
+    };
 
     const start = (number, heading, line) => {
       current = newSection(number, heading, line);
@@ -305,8 +337,40 @@ const LeaseEngine = (() => {
       if (attachment && text === text.toUpperCase() && text.length < 80) {
         const number = `${attachment[1][0]}${attachment[1].slice(1).toLowerCase()} ${attachment[2]}`.trim();
         // The same exhibit name again is a page header inside that exhibit.
-        if (number !== current.number) start(number, attachment[3], line);
+        if (number !== current.number) {
+          start(number, attachment[3], line);
+          awaitingTitle = !attachment[3].trim();
+        }
+        // Exhibits and schedules stay whole. Riders, addenda and amendments
+        // hold real lease terms, so their sections still split. A list of
+        // exhibits in a table of contents, before any numbered section of the
+        // lease, isn't an exhibit, so the lease that follows isn't swallowed.
+        inAttachment = WHOLE_ATTACHMENT.test(attachment[1]) && seenNumberedSection;
         headingLine = null;
+        continue;
+      }
+
+      // "FIRST AMENDMENT TO LEASE" after an exhibit starts a new part.
+      const laterPart = inAttachment && text === text.toUpperCase() && text.length < 80 ? LATER_PART.exec(text) : null;
+      if (laterPart) {
+        start(`${laterPart[1][0]}${laterPart[1].slice(1).toLowerCase()}`, text, line);
+        inAttachment = false;
+        headingLine = null;
+        continue;
+      }
+
+      if (inAttachment && restartsLease(text)) inAttachment = false;
+      if (inAttachment) {
+        // A short line just after "EXHIBIT C" that looks like a title, such
+        // as "SIGN CRITERIA", is the attachment's heading.
+        if (awaitingTitle) {
+          awaitingTitle = false;
+          if (text.length <= 80 && looksLikeHeading(text.replace(/[.:]$/, ""), true)) {
+            current.heading = text;
+            continue;
+          }
+        }
+        current.lines.push(line);
         continue;
       }
 
@@ -316,6 +380,7 @@ const LeaseEngine = (() => {
         if (numbered) {
           lastNumber = numbered[1];
           start(lastNumber, "", line);
+          seenNumberedSection = true;
           appendHeading(numbered[2]);
           headingLine = line;
           continue;
@@ -358,12 +423,15 @@ const LeaseEngine = (() => {
         const article = ARTICLE_ALONE.exec(text);
         if (article) {
           start(article[1], "", line);
+          seenNumberedSection = true;
           awaitingHeading = true;
           continue;
         }
         const inline = INLINE_START.exec(text);
         if (inline && looksLikeHeading(inline[2], !inline[3].trim()) && !ADDRESS_HEADING.test(inline[2].trim())) {
           start(inline[1].replace(/\.$/, ""), inline[2], line);
+          mainHeadings.add(headingKey(inline[2]));
+          seenNumberedSection = true;
           if (inline[3].trim()) current.lines.push({ ...line, text: inline[3] });
           continue;
         }
@@ -408,16 +476,30 @@ const LeaseEngine = (() => {
   // Every place a trigger phrase appears, for every type. A phrase that sits
   // inside a longer matched phrase doesn't count again, so "maintenance" in
   // "common area maintenance" counts only for the longer phrase's type.
+  // Two of a type's phrases that find the very same words, such as
+  // "operating cost" and "Operating Costs", count once.
   function triggerHits(types, headingText, bodyText) {
     const hits = [];
     for (const type of types) {
       for (const trigger of type.triggers) {
-        const normalized = forMatching(trigger);
-        const anywhere = normalized.includes(" ") || WORDS_THAT_COUNT_ANYWHERE.has(normalized);
+        // "=Premises" counts only when the whole heading is "Premises", so
+        // "Surrender of Premises" stays with surrender (11/30).
+        if (trigger.startsWith("=")) {
+          const whole = new RegExp(`^(?:the\\s+)?${forMatching(trigger.slice(1)).split(" ").map(wordForms).join("\\s+")}$`);
+          const heading = headingText.replace(/[\s.:;,–-]+$/, "");
+          if (whole.test(heading)) hits.push({ type, trigger, where: "heading", start: 0, end: heading.length });
+          continue;
+        }
+        // "^Governing Law" counts only in the heading, anywhere in it, so a
+        // long section that mentions governing law in passing isn't moved.
+        const headingOnly = trigger.startsWith("^");
+        const phrase = headingOnly ? trigger.slice(1) : trigger;
+        const normalized = forMatching(phrase);
+        const anywhere = !headingOnly && (normalized.includes(" ") || WORDS_THAT_COUNT_ANYWHERE.has(normalized));
         const places = [["heading", headingText]];
         if (anywhere) places.push(["body", bodyText]);
         for (const [where, text] of places) {
-          const pattern = new RegExp(wholePhrase(trigger).source, "g");
+          const pattern = triggerPattern(phrase);
           for (const match of text.matchAll(pattern)) {
             const start = match.index + match[1].length;
             hits.push({ type, trigger, where, start, end: start + match[2].length });
@@ -425,9 +507,12 @@ const LeaseEngine = (() => {
         }
       }
     }
-    return hits.filter((hit) => !hits.some((other) =>
-      other !== hit && other.where === hit.where && other.start <= hit.start && other.end >= hit.end &&
-      other.end - other.start > hit.end - hit.start));
+    return hits
+      .filter((hit) => !hits.some((other) =>
+        other !== hit && other.where === hit.where && other.start <= hit.start && other.end >= hit.end &&
+        other.end - other.start > hit.end - hit.start))
+      .filter((hit, index, kept) => kept.findIndex((other) =>
+        other.type === hit.type && other.where === hit.where && other.start === hit.start && other.end === hit.end) === index);
   }
 
   // A type's score: each trigger phrase counts once, in the heading if it's

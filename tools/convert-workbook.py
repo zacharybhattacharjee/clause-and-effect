@@ -134,13 +134,17 @@ def convert():
         "id": "Clause type ID", "name": "Plain name", "gbreb": "GBREB section",
         "triggers": "Trigger phrases", "tier": "Tier (", "law": "Massachusetts law",
         "status": "Status", "notes": "Notes",
-    }, optional={"suggestedTier": "Suggested tier", "tierReason": "Reason for the suggested tier"}):
+    }, optional={"suggestedTier": "Suggested tier", "tierReason": "Reason for the suggested tier",
+                 "proposedTriggers": "Proposed trigger phrases"}):
         if not r["id"]:
             problem("Clause types", r["_row"], "Row has no clause type ID, so it was skipped.")
             continue
         types.append({
             "id": r["id"], "name": r["name"], "gbrebSection": r["gbreb"],
             "triggers": split_list(r["triggers"]), "tier": tier_value(r["tier"]),
+            # Claude's proposed trigger phrases. The page uses them only in
+            # preview (?preview=1), until Zachary moves them to Trigger phrases.
+            "draftTriggers": split_list(r["proposedTriggers"]),
             "massachusettsLaw": r["law"], "status": r["status"],
             # Claude's suggestion, for Zachary to review. The page never uses it as a tier.
             "suggestedTier": tier_value(r["suggestedTier"]), "tierReason": r["tierReason"],

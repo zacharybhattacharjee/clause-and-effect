@@ -34,5 +34,33 @@
     "lease_756",
     "lease_907",
     "lease_930"
-  ]
+  ],
+  "secLeases": {
+    "note": "SEC lease filings used to build and check the engine's rules (Step 16, 11/30). Links only, never lease text. The 20 are the real leases among the SEC filings the workbook quotes that still open. Not used: the First Seacoast and CIK 1104038 exhibits (guaranties, not leases), Yodle (a guaranty), Munson Crowd Group (a crowdfunding filing), and four links that no longer open (Boston Restaurant Associates, ON Technology, Sensus, WatchGuard).",
+    "howChosen": "The 19 other than the sample lease were put in order by the SHA-1 of their short names, and the first 5 are held back. The sample lease (healthy-extracts) is always a build lease. Chosen on 11/30 before any tuning; the earlier counts in PLAN.md Step 15a were looked at for length only.",
+    "build": {
+      "billiontoone": "https://www.sec.gov/Archives/edgar/data/2070849/000119312525233697/d903739dex105.htm",
+      "carbon-black": "https://www.sec.gov/Archives/edgar/data/0001366527/000104746918002643/a2235165zex-10_1.htm",
+      "castle-creek": "https://www.sec.gov/Archives/edgar/data/1756702/000119312521217390/d167954dex1019.htm",
+      "healthy-extracts": "https://www.sec.gov/Archives/edgar/data/1630176/000152013822000131/hyex-20211231_10kex10z6.htm",
+      "icon": "https://www.sec.gov/Archives/edgar/data/0001060955/000115752314001042/a50812469ex10_3.htm",
+      "insmed": "https://www.sec.gov/Archives/edgar/data/0001104506/000110465916136806/a16-11538_1ex10d1.htm",
+      "jpc": "https://www.sec.gov/Archives/edgar/data/0001162867/000117266506000236/ex991.txt",
+      "mandiant": "https://www.sec.gov/Archives/edgar/data/1370880/000137088022000004/a10kexhibit102820211231.htm",
+      "phreesia": "https://www.sec.gov/Archives/edgar/data/1412408/000119312519178862/d692551dex1013.htm",
+      "pier1": "https://www.sec.gov/Archives/edgar/data/0000278130/000095013408012504/d58236exv10w1.htm",
+      "sears-hometown": "https://www.sec.gov/Archives/edgar/data/0001548309/000154830916000101/exh1012.htm",
+      "sentigen": "https://www.sec.gov/Archives/edgar/data/0000864890/000095012304003671/y95462exv10w23.txt",
+      "united-business": "https://www.sec.gov/Archives/edgar/data/0001443217/000095013408017775/d59828exv10w16.htm",
+      "uwink": "https://www.sec.gov/Archives/edgar/data/0001108699/000101968706000871/uwink_10kex10-8.txt",
+      "vaxcyte": "https://www.sec.gov/Archives/edgar/data/1649094/000164909425000028/exhibit1022.htm"
+    },
+    "heldBack": {
+      "durect": "https://www.sec.gov/Archives/edgar/data/0001082038/000119312505200975/dex1044.htm",
+      "pulmonx": "https://www.sec.gov/Archives/edgar/data/1127537/000162828020013340/exhibit1018s-1xofficel.htm",
+      "stellar": "https://www.sec.gov/Archives/edgar/data/0001540159/000121716012000029/f332scottlease.htm",
+      "impossible-kicks": "https://www.sec.gov/Archives/edgar/data/1951179/000121390024052599/ea020760001ex6-29_imp.htm",
+      "sitime": "https://www.sec.gov/Archives/edgar/data/0001451809/000145180926000041/exhibit103-leaseagreement.htm"
+    }
+  }
 }
