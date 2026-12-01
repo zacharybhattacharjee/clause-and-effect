@@ -106,3 +106,80 @@ For round 2 only, Zachary set the tiers and had Claude enter them in the real Ti
 | Couldn't sort | title area, 1, 2, 27 |
 
 Still blank: clause types assignment-subletting, relocation, subordination-estoppel and riders-amendments; versions relocation-landlord-pays, relocation-limited, relocation-move-when-ready and utilities-metered.
+
+## Step 16a: plurals and whole attachments (11/30)
+
+Two engine changes, checked against a saved copy of the engine from before them. Counts use draft rows, as above.
+
+1. **Plural and singular forms.** A key word now also matches with each word in its plural or singular form: "estoppel certificate" finds "Estoppel Certificates", "Operating Expenses" finds "Operating Expense", "utilities" finds "utility". Only plain words of 3 or more letters change, so "as is" stays as is. Two of a clause type's key words that find the very same words, such as "operating cost" and "Operating Costs", count once. "-ing" forms aren't matched, because "sign" would find "signing" and "use" would find "using". Those go into the workbook as key words instead (16b).
+2. **Exhibits and schedules stay whole.** Numbered items inside an exhibit or schedule, such as sign rules or building rules, are part of it, not new sections. A short title line just after "EXHIBIT C", such as "SIGN CRITERIA", becomes its heading. Riders, addenda and amendments still split into sections, because they hold real lease terms. An exhibit ends early when the lease starts again: "ARTICLE" on its own line, a heading already seen earlier in the lease (lease 933 puts an exhibit between its table of contents and its articles), or an amendment title such as "FIRST AMENDMENT TO LEASE".
+
+| | Pieces | Sorted | Unsure | Not sorted |
+| --- | --- | --- | --- | --- |
+| GBREB form, before | 31 | 27 | 0 | 4 |
+| GBREB form, after | 31 | 27 | 0 | 4 |
+| 13 build leases, before | 1,195 | 510 | 21 | 664 |
+| 13 build leases, after | 1,144 | 573 | 17 | 554 |
+| Sample lease (Healthy Extracts), before | 108 | 59 | 2 | 47 |
+| Sample lease, after | 67 | 46 | 2 | 19 |
+
+- The GBREB form is unchanged, piece for piece.
+- No piece that was sorted before became not sorted. One became unsure: lease 641's "Repairs and alterations", which really is about both.
+- 51 fewer pieces: numbered steps inside exhibits (work letters, sign rules, insurance lists) are now part of their exhibit.
+- Known misfits, for 16b: "Successors and Assigns" (lease 933) and the sample's "Landlord Transfers and Liability" now sort as subletting, because "assign" and "transfer" find their plurals.
+- **Main page view of the sample (approved rows only):** 67 pieces, 40 sorted, 1 unsure, 26 not sorted, 3 with an ask. Before: 108 pieces, 45 sorted, 1 unsure, 62 not sorted, 2 with an ask.
+
+The research leases' held-back 7 and the 14 other SEC build leases weren't run in 16a. The SEC leases run in 16b, once, with the workbook changes. The held-back leases run once, at the end.
+
+## Step 16b: key words, new clause types, and the held-back score (11/30)
+
+**Workbook changes (all drafts):** five new clause types (`premises`, `parking`, `hazardous-materials`, `building-rules`, `general-terms`) and a new "Proposed trigger phrases" column on the Clause types sheet. The page uses proposed phrases only with `?preview=1`. Both are listed in `DRAFT-WORDING.md`. The key words came from the headings left unsorted in the 13 research build leases, the 14 SEC build leases and the sample lease, and were tested in memory before going into the workbook.
+
+**Engine changes:**
+- **Two trigger markers.** "=Rent" counts only when the whole heading is "Rent", so "Additional Rent" doesn't count. "^Governing Law" counts only in headings, never in a section's text. Without "^", boilerplate phrases like "successors and assigns" in long sections made 10 more pieces unsure on the SEC leases.
+- **Proposed trigger phrases** are added to a type's trigger phrases in preview only.
+- **Two exhibit fixes, found by the held-back leases.** A table of contents may end headings with page numbers ("TERM 19"), so headings are compared without them (lease 578's body had been swallowed by an exhibit). And an exhibit stays whole only after the lease's first numbered section, so an exhibit list at the top of a table of contents doesn't swallow the lease (the DURECT SEC lease went from 121 pieces to 17 before this fix, and is back to 113 after). These are general splitting bugs, not key words tuned to those leases, but they were found by looking at held-back results, so the held-back score is no longer completely untouched.
+
+**Results, with draft rows (`?preview=1`).** "Before" is the engine and library as they were this morning, before Step 16.
+
+| | Pieces | Sorted | Unsure | Not sorted |
+| --- | --- | --- | --- | --- |
+| GBREB form, before | 31 | 27 | 0 | 4 |
+| GBREB form, after | 31 | 30 | 0 | 1 |
+| 13 research build leases, before | 1,195 | 510 (43%) | 21 | 664 (56%) |
+| 13 research build leases, after | 1,144 | 783 (68%) | 22 | 339 (30%) |
+| 7 research held-back leases, before | 531 | 214 (40%) | 5 | 312 (59%) |
+| 7 research held-back leases, after | 523 | 330 (63%) | 9 | 184 (35%) |
+| Sample lease (Healthy Extracts), before | 108 | 59 | 2 | 47 |
+| Sample lease, after | 67 | 64 | 3 | 0 |
+
+- No piece that was sorted before became not sorted, in any lease.
+- The GBREB form's three newly sorted pieces: 1 PARTIES and 27 OTHER PROVISIONS (other standard terms), and 2 PREMISES (the space you're renting).
+- New "unsure" pieces almost all have headings that name two topics, such as "Surrender; Holding Over" or "Rules and Regulations and Signage". The page shows both.
+
+**SEC leases** (run in the app's built-in browser, on the SEC's site, with a copy of the engine's sorting rules). Both sides use today's engine, so this measures the workbook changes only.
+
+| | Sorted | Unsure | Not sorted |
+| --- | --- | --- | --- |
+| 14 SEC build leases, library before | 626 | 36 | 722 |
+| 14 SEC build leases, library after | 873 | 40 | 471 |
+| 5 SEC held-back leases, library before | 204 | 12 | 261 |
+| 5 SEC held-back leases, library after | 274 | 17 | 186 |
+
+**Main page today (approved rows only):** no change from 16a until Zachary approves rows. The sample lease shows 41 sorted, 1 unsure, 25 not sorted.
+
+## Step 16c: Zachary's approvals (11/30)
+
+Approved in chat: the five new clause types (tiers 3, 3, 1, 3, 3), all proposed trigger phrases, and the signage, landlord-termination, holdover and damages types. Relocation stays a draft. Clause types live: 35 of 43 (was 26).
+
+**Main page view (approved rows only):**
+
+| | Pieces | Sorted | Unsure | Not sorted |
+| --- | --- | --- | --- | --- |
+| Sample lease, before Step 16 | 108 | 45 | 1 | 62 |
+| Sample lease, now | 67 | 64 | 2 | 1 |
+| 13 research build leases, before Step 16 | 1,195 | 481 | 16 | 698 |
+| 13 research build leases, now | 1,144 | 758 | 16 | 370 |
+| GBREB form, now | 31 | 30 | 0 | 1 |
+
+The sample's last unsorted piece is 21.1 Substitution (relocation, still a draft).

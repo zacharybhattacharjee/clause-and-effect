@@ -906,6 +906,18 @@ async function readLease(file) {
   return LeaseEngine.readLease(lines, library, { preview: PREVIEW });
 }
 
+// The sample lease: a real lease a company filed publicly with the SEC,
+// its text saved in sample/. Credited in CREDITS.md.
+const SAMPLE_LEASE_URL = "sample/sample-lease.txt";
+
+async function readSampleLease() {
+  const response = await fetch(SAMPLE_LEASE_URL);
+  if (!response.ok) throw new Error(`Could not load ${SAMPLE_LEASE_URL} (status ${response.status})`);
+  const lines = LeaseEngine.linesFromText(await response.text());
+  if (!lines.length) throw new Error("The sample lease has no text to read.");
+  return LeaseEngine.readLease(lines, library, { preview: PREVIEW });
+}
+
 function renderUploadScreen() {
   const page = content.page;
   const screen = document.getElementById("upload-screen");
@@ -924,15 +936,18 @@ function renderUploadScreen() {
   const error = make("p", "upload-error");
   error.setAttribute("role", "alert");
 
-  input.addEventListener("change", async () => {
-    const file = input.files[0];
-    input.value = "";
-    if (!file) return;
+  const sample = make("button", "button button-secondary", page.sampleButton);
+  sample.type = "button";
+  sample.id = "sample-button";
+
+  // Reads a lease, from an upload or the sample, then shows it.
+  const open = async (read) => {
     error.textContent = "";
     status.textContent = page.reading;
     choose.disabled = true;
+    sample.disabled = true;
     try {
-      lease = await readLease(file);
+      lease = await read();
       status.textContent = "";
       showSplash();
     } catch (problem) {
@@ -941,12 +956,20 @@ function renderUploadScreen() {
       error.textContent = page.error;
     } finally {
       choose.disabled = false;
+      sample.disabled = false;
     }
+  };
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    input.value = "";
+    if (file) open(() => readLease(file));
   });
+  sample.addEventListener("click", () => open(readSampleLease));
 
   const card = make("div", "upload-card");
   const buttons = make("div", "upload-buttons");
-  buttons.append(choose);
+  buttons.append(choose, sample);
   card.append(make("h2", "upload-title", page.uploadTitle), make("p", "upload-intro", page.uploadIntro), buttons,
     make("p", "privacy-note", page.privacyNote), status, error, input);
   screen.replaceChildren(card);

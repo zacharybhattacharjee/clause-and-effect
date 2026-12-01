@@ -12,6 +12,10 @@ License: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). These 
 
 Other "real example" quotes come from commercial leases that companies filed publicly with the U.S. Securities and Exchange Commission (EDGAR). Each quote names its filing in the workbook.
 
+## Sample lease
+
+The "Try it with a sample lease" button loads `sample/sample-lease.txt`: the text of the lease between Schnitzer Properties, LLC and Healthy Extracts Inc., dated January 20, 2022, filed publicly with the SEC as exhibit 10.6 to Healthy Extracts' annual report (10-K). Source: https://www.sec.gov/Archives/edgar/data/1630176/000152013822000131/hyex-20211231_10kex10z6.htm. Its text is copied from the filing page as filed, with no changes.
+
 ## PDF reading
 
 The page reads PDFs with [pdf.js](https://mozilla.github.io/pdf.js/) from Mozilla, under the Apache 2.0 license.

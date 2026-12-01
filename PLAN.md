@@ -439,3 +439,146 @@ This adds Apple to the look rules in CLAUDE.md, beside Wise and Airbnb. These st
 
 1. Group A as one step. Check it, then merge.
 2. Group B as a second step, after the answers above. Check it on the class laptop before merging.
+
+### Step 15: A sample lease anyone can try (11/30) (planned, not built)
+
+**The problem.** To see the tool work, a tester needs a lease PDF. Most people don't have one handy, and we can't put the Boston form on the site, because it's copyrighted and the repo is public.
+
+**The idea.** Add a second button to the upload screen, next to "Choose a lease": **"Try it with a sample lease"**. Clicking it loads a real commercial lease that a company filed publicly with the SEC. The page then reads it with the same engine and shows it exactly as it would show an uploaded lease. Everything after the upload screen stays the same.
+
+#### How it works, in plain words
+
+- The sample lease is saved in the repo as a plain text file, `sample/sample-lease.txt`, copied word for word from the SEC filing. The engine can already read plain text: the check page uses this for the research leases.
+- Clicking the button loads that file instead of a PDF. Nothing is sent anywhere, and uploads work exactly as they do now.
+- The button's words already exist in `content.json` (`page.sampleButton`, from round 1), so the button itself needs no new wording.
+- `CREDITS.md` gets a line naming the filing: company, year and link.
+
+#### Why an SEC lease
+
+- Companies file these leases publicly, and anyone can read and download them free from the SEC's website.
+- Your "real example" quotes already come from these filings, so it's the same kind of source.
+- Unlike the Boston form, it's a whole real lease, not a blank template. So testers see real dollar amounts, dates and riders.
+
+Because it isn't the Boston form, the page will sort it by key words, the way it sorts any other lease. Some sections may land under "Couldn't sort". We pick the lease that sorts best (see 15a).
+
+#### Picking the lease
+
+What makes a good sample:
+- It's for a small space, such as an office suite, a shop or a bank branch, so it feels like a small business's lease.
+- It's short. Under about 40 pages is ideal.
+- It's real text, not a scan.
+- The engine sorts most of its sections, and many of them match the **approved** library rows. Right now only 8 of 50 "what to ask for" versions and 3 of 24 asks are approved. On the main page, a lease that matches only draft rows would show sections with little advice.
+
+Candidates, all leases you already quote:
+1. First Seacoast Bancorp, 8-K exhibit, 2024 (a bank branch)
+2. Castle Creek Biosciences, S-1 exhibit, 2021
+3. Pulmonx, S-1 exhibit, 2020
+4. Mandiant, 10-K exhibit, 2021
+
+**Getting the files.** The SEC website blocked my download. It asks automated tools to identify themselves with a contact email, and I won't use yours without asking. Two ways around it:
+- I open each filing in the browser built into this app and copy the text from there. (Recommended. Nothing for you to do.)
+- Or you save each page from your own browser (File > Save Page As) into the `.test-data` folder, which is never uploaded to GitHub.
+
+#### Steps
+
+**15a: Test the candidates (nothing changes on the page).** Run each candidate through the engine and report, in a small table: pages, sections sorted, unsure and not sorted, and how many sections show approved advice. You pick one. If none is good enough, I look for more SEC leases.
+
+**15b: Add the button.** Add the sample file, the button, and the credit line. Check on a laptop and a phone (375 px) that the button sits well beside "Choose a lease", that `?order=` and `?t=` still work, and that reloading goes back to the upload screen. Then merge.
+
+#### 15a results (11/30)
+
+I opened the SEC filings in the app's built-in browser and ran the engine's sorting rules on them there, using only the approved library rows, as the main page does. I tested all 22 SEC leases your workbook quotes, not just the first four. Nothing was saved to the repo.
+
+**Ruled out:**
+- First Seacoast and the CIK 1104038 exhibit aren't leases. They're guaranties, promises to pay someone else's rent.
+- Four links (Boston Restaurant Associates, ON Technology, Sensus, WatchGuard) no longer open on the SEC site.
+- Sentigen and Stellar barely split into sections, because their text has no numbered headings the engine can find.
+- Everything else runs 53 to 135 pages, too long for a sample.
+
+**The three short leases:**
+
+| | Healthy Extracts | JPC Capital | Castle Creek |
+| --- | --- | --- | --- |
+| Space | Suite 125, about 3,600 sq ft, in a multi-tenant business park, Henderson, Nevada | Suite 600 in an office building, Alpharetta, Georgia | Office and warehouse in a corporate park, Exton, Pennsylvania |
+| Year | 2022 | 2006 | 2005 |
+| Length | about 37 pages | about 34 pages | about 37 pages |
+| Pieces sorted | 45 of 108 | 33 of 71 | 43 of 101 (but see below) |
+| Unsure | 1 | 0 | 2 |
+| Clause types found | 17 | 17 | 20 |
+| Sections with approved advice | 2: "Lender paperwork" ask, "Landlord can end after fire" ask | 4: "You stay liable after subletting" ask (twice), notice before default (twice) | 4: "You stay liable after subletting" ask, "Lender paperwork" ask, rent stops after a fire, notice before default |
+
+**What's in "not sorted".** It's mostly attachments (sign rules, building rules, the construction plan) and short housekeeping sections such as governing law, parking and counterparts. A few real terms also land there, such as holding over, attorneys' fees and remedies after a default. That's because those clause types aren't approved yet, or their key words don't match.
+
+**Castle Creek's problem.** It opens with a table of contents. The engine reads each line of it as its own one-word section, so every heading would show up twice on the page, once as an empty card. Fixing that means either starting the sample after the table of contents, which leaves out part of the filing, or teaching the engine to skip tables of contents. That's an engine change, so it isn't part of this step.
+
+**My recommendation: Healthy Extracts.** It's the most like a small business's lease: a small suite in a shared business park, net rent with shared costs, and recent. It sorts cleanly. It shows less approved advice than the other two (2 sections, not 4), but that grows as you approve more rows in the workbook, with no code change. **Runner-up: JPC Capital,** which sorts most cleanly (no unsure pieces) and shows 4 sections with advice, but it's an older office lease.
+
+These numbers come from a copy of the engine's sorting rules run in the SEC page. The real page may differ a little. 15b checks the chosen lease on the real page before anything is merged.
+
+**Getting the file for 15b.** The built-in browser won't let an outside site send data to your computer, and that's a sensible safety rule. So copying the lease through it would mean me retyping about 17,000 words, which risks mistakes in lease text. Simpler and exact: you open the lease's SEC link in your own browser and use File > Save Page As (Web Page, HTML only) once. I then store it as `sample/sample-lease.htm`. The page reads it the same way the check page already reads web-page leases.
+
+**15b built (11/30).** You pasted the lease's text from the SEC page. It's saved as `sample/sample-lease.txt`, word for word, and credited in `CREDITS.md`. On the real page it sorts exactly as in 15a: 45 sorted, 1 unsure, 62 not sorted, and 2 sections with an ask. Checked at laptop width (1280 px) and phone width (375 px); `?t=` still shows in the footer. Not merged yet.
+
+**Your choice (11/30): Healthy Extracts.** Filing: Healthy Extracts Inc., 10-K exhibit 10.6, lease dated January 20, 2022. https://www.sec.gov/Archives/edgar/data/1630176/000152013822000131/hyex-20211231_10kex10z6.htm
+
+#### Questions for you
+
+1. **Getting the files:** may I copy them through the app's built-in browser? *(Answered 11/30: yes. See 15a results for why 15b needs one saved file from you instead.)*
+2. **Upload intro:** it still says the tool "works with one common Boston lease". Should I draft new wording in `DRAFT-WORDING.md` saying it also tries other leases? Or should it stay as is?
+3. **A line naming the sample:** should the page say where the sample comes from, such as "A real lease a company filed publicly with the SEC"? If yes, I'll draft it in `DRAFT-WORDING.md` for you to approve. If no, the credit lives only in `CREDITS.md`.
+
+### Step 16: Make the sample lease complete, and learn from the SEC leases (11/30) (planned, not built)
+
+You asked for two things: make the engine handle the whole sample lease (Healthy Extracts), and use the SEC leases to "train" it.
+
+**What "training" means here.** The engine has no AI and doesn't learn on its own. It sorts sections by key words that come from your workbook. "Training" means I read how real leases word things, add the key words they use to the workbook as Draft rows, and fix the engine where it trips. Then I check the engine still does at least as well on every lease it already handled. That is how the 13 research leases were used in November.
+
+#### Where the sample lease stands today
+
+Of its 108 pieces, 45 are sorted using only approved rows. With your draft rows too, it's 61. The 47 left fall into four groups:
+
+| Why it isn't sorted | Examples from this lease | Fix |
+| --- | --- | --- |
+| **The clause type is still a draft.** It sorts in preview, but the main page shows only approved rows. | Signs, landlord can move you (21.1), landlord can end the lease early (21.2) | **You** approve those types in the workbook. I can't mark rows approved. |
+| **The key word is there, in a slightly different form.** The engine looks for "hold over" and the lease says "Holding Over". Same for "Estoppel Certificates" (plural), "Transfers", "Operating Expense Reconciliation" and "Delinquent Payments". | 20, 23, 10.1, 4.3 to 4.5, 5.1, 5.2, 22 | **Engine:** let a key word also match its plural and "-ing" forms. **Workbook:** add the missing key words as Draft rows. |
+| **No clause type covers it yet.** | Premises (1), parking (16), hazardous materials (9.2), mechanic's liens (8.2), building rules (Exhibit E), and housekeeping such as "Miscellaneous", "Counterparts", "Confidentiality" and "Non-waiver" | **Workbook:** new Draft clause types, each with a name, key words and a suggested tier. You set the real tier. |
+| **Attachments are split into crumbs.** The sign rules exhibit alone becomes 20 one-line pieces, because each numbered rule inside it looks like a new section. | Exhibits A to H | **Engine:** keep each attachment (Exhibit, Rider, Schedule) whole as one piece, sorted by what it's about. 47 crumbs become about 8 attachments. |
+
+#### Using the SEC leases to train
+
+- **Build set:** the 20 SEC leases in your workbook that are real leases and still open, including the sample. I tune key words and engine fixes on these.
+- **Held back:** I recommend keeping 5 aside that I never tune on, chosen at random before I look, as the research leases were. They give an honest score at the end: does the engine do better on leases it has never seen? Without them, we can't tell real improvement from tuning to one lease.
+- `tools/dataset-split.json` gets the SEC lists, by link only, never lease text. Each run's numbers go into `tools/first-run.md`.
+- **The safety check:** after every change, the Boston form and the 13 research leases must sort at least as well as before. If a change makes them worse, I undo it or ask you.
+
+The SEC website only opens in the app's built-in browser, so the SEC runs happen there. The Boston form and research leases run on this computer, as before. No lease text goes into the repo, except the sample you save.
+
+#### What "done" looks like
+
+- On the main page, with your approvals: every main section of the sample lease is sorted into a named clause type, and each attachment is one piece. Only true leftovers land in "Couldn't sort", such as the signature page, with at most 3 of them.
+- No new "unsure" pieces.
+- The Boston form and the 13 research leases are no worse than today, and the 5 held-back SEC leases are better.
+
+#### What I won't do without you
+
+- **Approve rows.** Every key word, new type and name I add goes in as a Draft row. The new type names go in `DRAFT-WORDING.md` first, as CLAUDE.md requires.
+- **Set real tiers.** I fill only "Suggested tier", with a one-line reason, using your three tier rules.
+- **Write new advice** (versions and asks) for the new types, unless you ask for it in question 1 below.
+
+#### Steps
+
+**16a: Engine fixes. Built (11/30).** Results are in `tools/first-run.md`. On the 13 research leases, sorted went from 510 to 573 and unsure from 21 to 17. The Boston form is unchanged, and nothing that was sorted stopped being sorted. On the main page, the sample's "couldn't sort" list went from 62 pieces to 26. Plural forms only: "-ing" forms like "Holding Over" become workbook key words in 16b. Not merged yet.
+
+**16a: Engine fixes (the plan).** Plural and "-ing" forms, and attachments kept whole. Then the safety check, with before-and-after numbers.
+**16b: Workbook rows. Built (11/30).** Five new Draft clause types, proposed key words in a new workbook column, and two trigger markers ("=" for a whole heading, "^" for headings only). In preview, the sample lease sorts every piece (64 sorted, 3 unsure, 0 not sorted). The research build leases go from 43% to 68% sorted. The held-back leases, which I didn't tune on, go from 40% to 63% (research) and 43% to 57% (SEC). Two exhibit-splitting bugs found by the held-back leases are fixed. Results are in `tools/first-run.md`, and the drafts for you to review are in `DRAFT-WORDING.md`. Not merged yet.
+
+**16b: Workbook rows (the plan).** New key words and Draft clause types, run through `tools/convert-workbook.py`. Names in `DRAFT-WORDING.md` for you. Then the safety check, and the held-back SEC score.
+**16c: Your review. Done (11/30).** Your answers, given in chat: all five new types approved as named, with tiers 3 (the space), 3 (parking), 1 (hazardous materials), 3 (building rules) and 3 (other standard terms). All proposed key words moved into Trigger phrases. Signs, Landlord can end the lease early, Staying after the lease ends, and What you owe after a default approved. Landlord can move you stays a draft. On the main page, the sample lease now sorts 64 of 67 pieces, with 2 unsure and 1 not sorted (21.1 Substitution). Checked at laptop and phone widths. Still open: section 14 (Condemnation) shows the fire-damage ask, because the approved cue that finds it is the same one that finds the Boston form's section 18.
+
+**16c: Your review (the plan).** You approve rows and set tiers in the workbook. I re-run the converter and check the sample lease on the main page, on a laptop and a phone. This finishes Step 15b too.
+
+#### Questions for you
+
+1. **How complete?** (a) Every section sorted and named, using advice that already exists. Or (b) also new advice ("what to ask for") for the new types: parking, hazardous materials, holding over and the rest. That's much more wording for you to check. I recommend (a) for this draft.
+2. **Hold back 5 SEC leases** for an honest score? I recommend yes.
+3. **Draft types the sample needs approved:** signs, landlord can move you, landlord can end early, staying after the lease ends, and legal fees. Are you willing to review and approve these in 16c?

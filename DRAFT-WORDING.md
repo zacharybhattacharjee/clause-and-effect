@@ -438,3 +438,60 @@ Buttons work best at 2 to 4 words, so the label is shorter than my first draft.
 
 - **9e. Translate.** I left it out, as you asked. It waits until after testing.
 - **Who does the asking.** "Send it to the landlord" leaves out a lawyer or broker, as question 12 in the first plan suggested. Watch whether testers ask "who?".
+
+## New clause types and key words (drafted 11/30, Step 16b)
+
+**Approved by Zachary on 11/30**, except "Landlord can move you", which stays a draft. The tables below are kept as a record.
+
+All of this is in `library/clause-library.xlsx` as drafts. Nothing shows on the main page until you approve it. To see it now, add `?preview=1` to the page address.
+
+### Five new clause types (Clause types sheet, rows 40 to 44)
+
+The plain name is what the page shows on each card. The tier column is yours. I only filled "Suggested tier", using your three rules.
+
+| ID | Plain name (my draft) | Suggested tier | Reason |
+| --- | --- | --- | --- |
+| premises | The space you're renting | (blank) | Either way: the size of the space sets the rent and your share of shared costs, which can be worked out (tier 2), but most of this section only describes the space (tier 3). |
+| parking | Parking | (blank) | Either way: if the lease charges for parking, the cost is limited and can be worked out (tier 2); if parking comes with the space, it's rules (tier 3). |
+| hazardous-materials | Hazardous materials | 1 | Cleanup costs have no limit, and they can come from employees, contractors or visitors, not only from the owner's own choices. |
+| building-rules | Building rules | 3 | Rules and paperwork. |
+| general-terms | Other standard terms | 3 | Rules and paperwork. Covers housekeeping sections: "Miscellaneous", "Counterparts", "Governing Law", "Quiet Enjoyment", "Confidentiality" and similar. |
+
+### Proposed key words for clause types you already have
+
+These are in a new column on the Clause types sheet, "Proposed trigger phrases (Claude's draft…)". To approve one, move it into "Trigger phrases" in the same row. Each comes from headings that went unsorted in the build leases.
+
+| Clause type | Proposed key words |
+| --- | --- |
+| Base rent | =Rent, Payment of Rent, Basic Rent, Rent Adjustments |
+| Operating costs | Additional Rent, Net Lease, =Audit, Tenant Audit, Expense Statement |
+| Late fees | =Late Payment, =Late Payments, Delinquent, Delinquent Payment, Handling Charge |
+| Repairs | good working order, good condition and repair, repair and maintenance, necessary repairs |
+| Changes to the space | mechanic's lien, mechanics' lien, mechanics lien |
+| Limits on what the landlord owes | Sale by Landlord, Landlord Transfers, Transfer of Landlord's Interest, Definition of Landlord |
+| Landlord entering your space | Right of Entry, Entry by Landlord, =Inspection, =Entry |
+| Fire, damage, or government taking | =Casualty, Casualty Damage, Damage and Destruction, Destruction and Restoration, =Destruction, Damage to Premises, Damage to Leased Premises |
+| Length of lease and renewal | option to renew, Extension Option, Renewal Option |
+| Condition at move-in | Work Letter, condition of leased space, Acceptance of Premises |
+| What counts as breaking the lease | =Bankruptcy, Bankruptcy of Tenant, confession of judgment |
+| Covering the landlord's losses | =Indemnity |
+| Uses that raise the building's insurance | premium increases |
+| Lender paperwork | Mortgagee Protection |
+| Staying after the lease ends (draft type) | holding over |
+| What you owe after a default (draft type) | =Remedies, Landlord's Remedies, Remedies of Landlord |
+| Legal fees (draft type) | attorney fees, attorneys fees, attorney's fees |
+| Giving up a jury trial (draft type) | waiver of trial by jury, =Arbitration, Arbitration of Disputes |
+| Landlord can move you (draft type) | =Substitution, substitute space |
+
+Two markers are new, and are explained on the workbook's How to use sheet:
+- **=Rent** counts only when the whole heading is "Rent". "Additional Rent" and "Abatement of Rent" don't count.
+- **^Governing Law** counts only in a heading, never in a section's text. The "Other standard terms" key words all use it, so a long section that mentions "successors and assigns" in passing isn't moved.
+
+### Draft clause types the sample lease needs you to approve
+
+These already existed as drafts. On the sample lease they catch sections 18, 20, 21, 21.1, 21.2 and the sign exhibits:
+- Signs (`signage`)
+- Landlord can move you (`relocation`)
+- Landlord can end the lease early (`landlord-termination`)
+- Staying after the lease ends (`holdover`)
+- What you owe after a default (`damages`)

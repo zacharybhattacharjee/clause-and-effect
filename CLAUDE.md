@@ -21,11 +21,14 @@ Zachary is not a software developer. Explain every change in plain words, withou
 - `DRAFT-WORDING.md`: wording Claude drafted for Zachary to review, before it goes into the JSON files.
 - `ENGINE-PLAN.md` and `RESEARCH-BRIEF.md`: the plan and rules for the lease-reading engine.
 - `library/clause-library.xlsx`: Zachary's workbook, the source of the engine's library. `tools/convert-workbook.py` turns it into `library/*.json` and writes `library/converter-report.md`. Never edit the library JSON files by hand.
+  - Claude's new trigger phrases for a clause type go in the "Proposed trigger phrases" column, never in "Trigger phrases". The page uses them only with `?preview=1` until Zachary moves them over.
+  - A trigger phrase starting with "=" counts only when it's the whole heading. One starting with "^" counts only in headings.
 - `engine.js`: the engine. It splits a lease into sections, sorts them into clause types, and finds versions and asks. The main page uses it.
 - `engine-check.html`: a check page for Zachary, not linked from the main page.
 - `index.html`, `round-two.js`, `round-two.css` and `content-round-two.json`: the main page, built on the engine for round 2. It shows only approved rows. With `?preview=1` it also shows draft rows, with one "Draft" note at the top. `round-two.html` only forwards old links to the main page, keeping their link settings.
 - `tools/dataset-split.json` and `tools/first-run.md`: which research-dataset leases build the rules and which are held back, and each run's results.
-- `CREDITS.md`: credit for the research dataset, the public lease filings, and pdf.js.
+- `sample/sample-lease.txt`: the sample lease, the text of a real lease Healthy Extracts filed publicly with the SEC, copied as filed. "Try it with a sample lease" on the main page loads it. Never edit it.
+- `CREDITS.md`: credit for the research dataset, the public lease filings, the sample lease, and pdf.js.
 
 ## Hosting
 
