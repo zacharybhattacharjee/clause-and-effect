@@ -314,7 +314,8 @@ function proofExample(version) {
 function meaning(section) {
   const box = make("div", "meaning");
   if (section.status === "unsure") box.append(make("p", "unsure-line", words.labels.unsureLine));
-  for (const found of allVersions(section)) {
+  const isFact = (found) => found.version.rating === "Fact";
+  for (const found of allVersions(section).filter((f) => !isFact(f))) {
     const line = make("p", "meaning-line");
     if (found.goodForYou) line.append(make("span", "good-mark", words.labels.goodForYou), " ");
     line.append(sentence(found.version.plain, found.numbers));
@@ -323,7 +324,12 @@ function meaning(section) {
   // A clause type with no matching version still says, in plain language,
   // what that kind of section covers, so every sorted section has one.
   for (const match of section.matches) {
-    if (!match.versions.length && match.type.summary) box.append(make("p", "meaning-line", match.type.summary));
+    if (!match.versions.some((f) => !isFact(f)) && match.type.summary) box.append(make("p", "meaning-line", match.type.summary));
+  }
+  // Then this lease's own numbers, such as "In this lease, the security
+  // deposit is $17,466.00."
+  for (const found of allVersions(section).filter(isFact)) {
+    box.append(make("p", "meaning-line fact-line", sentence(found.version.plain, found.numbers)));
   }
   return box.childNodes.length ? box : null;
 }

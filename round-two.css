@@ -305,6 +305,12 @@ body.reading .app-name {
   margin-bottom: 8px;
 }
 
+/* "In this lease, the security deposit is $17,466.00.": the lease's own
+   number, a little heavier than the general line above it. */
+.fact-line {
+  font-weight: 600;
+}
+
 /* "This is a sample…": shown first, only when the sample lease is open. */
 .sample-note {
   color: var(--plum);

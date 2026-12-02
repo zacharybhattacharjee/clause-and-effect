@@ -577,3 +577,73 @@ Shown on a section when no specific version matches it, so every section the too
 | Building rules | Points to the building's rules, which you must follow and which the landlord can usually change. |
 | Other standard terms | Standard terms about how the lease is read, signed, and enforced. |
 | Government taking | Says what happens if the government takes the property for public use, and whether the lease ends. |
+
+## Lines about this lease (drafted 12/1, evening)
+
+**Approved by Zachary in chat on 12/1**, all as drafted.
+
+Zachary chose: reword the plain-language lines so they read as being about the section on screen, and pull in the lease's own numbers.
+
+### The 44 plain-language lines, reworded
+
+Same meaning as the approved lines, now full sentences about the section on screen.
+
+| Clause type | Reworded line |
+| --- | --- |
+| Base rent and increases | This section says how much rent you pay, when it's due, and when it goes up. |
+| Real estate taxes | This section says whether you pay part of the property's real estate taxes, and how your share is worked out. |
+| Operating costs (CAM) | This section says whether you pay part of the cost of running the building, such as cleaning, repairs, and snow removal. |
+| Late fees and interest | This section says what extra you owe if a payment is late, such as a fee or interest. |
+| Security deposit | This section says how much money you leave with the landlord as security, and when you get it back. |
+| Length of lease and renewal | This section says when the lease starts and ends, and whether you can stay longer. |
+| What you can use the space for | This section says what kind of business you're allowed to run in the space. |
+| Exclusive right to sell | This section says whether the landlord can rent nearby space to a business that competes with yours. |
+| Condition at move-in | This section says what shape the space is in when you move in, and who pays to get it ready. |
+| Repairs and maintenance | This section says who fixes and pays for what: inside the space, the building systems, the roof, and the walls. |
+| Changes to the space | This section says whether you need the landlord's OK to change the space, and who owns the changes. |
+| Selling the business or subletting | This section says whether you can pass the lease to a buyer of your business, or rent part of the space to someone else. |
+| Insurance you must carry | This section says what insurance you must buy, and how much coverage you need. |
+| Covering the landlord's losses | This section says when you must pay the landlord's losses or legal costs if someone makes a claim. |
+| What counts as breaking the lease | This section says what counts as breaking the lease, and how much time you get to fix it. |
+| What you owe after a default | This section says what you can owe the landlord after you break the lease, sometimes for the rest of the term. |
+| Personal guaranty | This section says whether you're personally responsible if the business can't pay. |
+| Landlord can move you | This section says whether the landlord can move your business to a different space. |
+| Landlord can end the lease early | This section says whether the landlord can end the lease early, for example to sell or rebuild. |
+| Landlord entering your space | This section says when the landlord can come into your space, and how much notice you get. |
+| Signs | This section says what signs you can put up, and who has to approve them. |
+| Fire or other damage | This section says what happens if a fire or other damage makes the space hard to use: repairs, rent, and whether the lease can end. |
+| Staying after the lease ends | This section says what you owe if you stay after the lease ends, often more than your usual rent. |
+| Move-out duties | This section says what shape you must leave the space in when you move out, and what you must remove. |
+| Lender paperwork | This section says how your lease ranks against the landlord's mortgage, and what forms you must sign for a lender or buyer. |
+| How notices must be sent | This section says how official notices must be sent, and where. |
+| Legal fees | This section says who pays the lawyers' fees if there's a dispute. |
+| Giving up a jury trial | This section says whether you give up a jury trial, or must settle disputes another way. |
+| Your right to end early | This section says whether you can end the lease early, and what it costs. |
+| Utilities and service outages | This section says who pays for electricity, water, heat, and other services, and what happens if they stop. |
+| Right to more space or to buy | This section says whether you get the first chance at more space, or at buying the property. |
+| Riders and changes to the lease | This section adds to or changes terms in the main lease. |
+| Limits on what the landlord owes you | This section limits what you can collect from the landlord if something goes wrong. |
+| Delays no one can control | This section says who is excused from the lease's deadlines when something outside anyone's control happens, like a storm. |
+| The real estate broker | This section says which real estate brokers were involved, and who pays them. |
+| Following laws and local rules | This section says who must follow building codes and other laws, and who pays to meet them. |
+| Uses that raise the building's insurance | This section says you can't run your business in a way that raises the building's insurance, or that you pay the increase. |
+| Increases tied to inflation | This section says how your rent goes up with inflation, measured by a price index. |
+| The space you're renting | This section describes the space you're renting: where it is, how big it is, and your share of the building. |
+| Parking | This section says where you, your staff, and your customers can park, and whether it costs extra. |
+| Hazardous materials | This section says what you can't bring into the space, such as chemicals, and who pays to clean up. |
+| Building rules | This section points to the building's rules, which you must follow and which the landlord can usually change. |
+| Other standard terms | This section holds standard terms about how the lease is read, signed, and enforced. |
+| Government taking | This section says what happens if the government takes the property for public use, and whether the lease ends. |
+
+### Fact lines: this lease's own numbers
+
+A fact line shows only when the tool finds the number. Its cue phrases find the number in the section. A cue that starts with words, like "Security Deposit …", can also find it anywhere in the lease, such as the Basic Lease Information block at the top. Then it shows on the first section of that kind. Blanks: {amount} needs a dollar figure, {percent} needs a percentage, and the others take any number.
+
+| Clause type | Fact line | Cue phrases |
+| --- | --- | --- |
+| Security deposit | In this lease, the security deposit is {amount}. | Security Deposit ... {amount} |
+| Operating costs (CAM) | In this lease, your share of the building's costs is {percent}. | Proportionate Share ... {percent}; Pro Rata Share ... {percent}; Tenant's Share ... {percent} |
+| The space you're renting | In this lease, the space is about {area} square feet. | approximately {area} rentable square feet; approximately {area} square feet; containing {area} rentable square feet; containing {area} square feet |
+| Late fees and interest | In this lease, a late payment can cost an extra {fee}. | late charge equal to {fee}; late charge of {fee} |
+| Insurance you must carry | In this lease, your liability insurance must cover at least {amount} for each incident. | per occurrence limit of at least {amount}; limits of not less than {amount} per occurrence; not less than {amount} per occurrence |
+| Staying after the lease ends | In this lease, if you stay after it ends, your rent becomes {percent} of what you paid before. | {percent} of the monthly installment of Base Rent; {percent} of the monthly Base Rent; {percent} of the Base Rent; {percent} of the Rent |

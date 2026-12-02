@@ -24,6 +24,7 @@ Zachary is not a software developer. Explain every change in plain words, withou
   - Claude's new trigger phrases for a clause type go in the "Proposed trigger phrases" column, never in "Trigger phrases". The page uses them only with `?preview=1` until Zachary moves them over.
   - A trigger phrase starting with "=" counts only when it's the whole heading. One starting with "^" counts only in headings.
   - Each clause type's "Plain-language summary" shows on a section when none of its versions match.
+  - A version rated "Fact" states the lease's own number, such as the deposit. It shows once, on the first section of its type. A Fact cue that starts with words is also searched across the whole lease. In cues, {amount} must be a dollar figure and {percent} a percentage.
 - `engine.js`: the engine. It splits a lease into sections, sorts them into clause types, and finds versions and asks. The main page uses it.
 - `engine-check.html`: a check page for Zachary, not linked from the main page.
 - `index.html`, `round-two.js`, `round-two.css` and `content-round-two.json`: the main page, built on the engine for round 2. It shows only approved rows. With `?preview=1` it also shows draft rows, with one "Draft" note at the top. `round-two.html` only forwards old links to the main page, keeping their link settings.
