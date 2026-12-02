@@ -18,6 +18,8 @@ let words = null;     // content-round-two.json: round 2 wording, some of it dra
 let library = null;   // the engine's library, made from the workbook
 let lease = null;     // the engine's reading of the uploaded lease
 let leaseIsSample = false; // true when the sample lease is showing
+let translations = { leases: {} }; // translations.json: section-by-section plain English for known leases
+let leaseTranslation = null;       // the showing lease's translations, when it's a known lease
 let glossary = [];    // word meanings, from content.json and the library
 
 // ?preview=1 shows draft rows too, for checking wording before approving it.
@@ -314,6 +316,13 @@ function proofExample(version) {
 function meaning(section) {
   const box = make("div", "meaning");
   if (section.status === "unsure") box.append(make("p", "unsure-line", words.labels.unsureLine));
+  // A known lease has a translation of this very section: it says what the
+  // section's own words mean, so it takes the place of the general lines.
+  const translated = leaseTranslation && leaseTranslation.sections[section.number || "start"];
+  if (translated) {
+    box.append(make("p", "meaning-line translation-line", translated));
+    return box;
+  }
   const isFact = (found) => found.version.rating === "Fact";
   for (const found of allVersions(section).filter((f) => !isFact(f))) {
     const line = make("p", "meaning-line");
@@ -457,7 +466,10 @@ function unsortedRow(section) {
   const text = leaseWords(section);
   const links = make("div", "row-links");
   links.append(toggle(words.labels.showLeaseWords, words.labels.hideLeaseWords, text));
-  row.append(make("h3", "row-title", sectionRef(section)), links, text);
+  // A known lease's translation explains even a section the tool couldn't sort.
+  const translated = leaseTranslation && leaseTranslation.sections[section.number || "start"];
+  const explained = translated ? make("p", "meaning-line translation-line", translated) : null;
+  appendAll(row, make("h3", "row-title", sectionRef(section)), explained, links, text);
   return row;
 }
 
@@ -930,7 +942,19 @@ async function readLease(file) {
   const lines = await LeaseEngine.linesFromPdf(doc);
   await doc.destroy();
   if (!lines.some((line) => line.text.trim())) throw new Error("The PDF has no text to read.");
-  return LeaseEngine.readLease(lines, library, { preview: PREVIEW });
+  const result = LeaseEngine.readLease(lines, library, { preview: PREVIEW });
+  result.translation = recognizedTranslation(lines);
+  return result;
+}
+
+// A known lease, such as the Boston standard form, is recognized by words
+// that appear on it, like its footer. Its section-by-section translations,
+// written ahead of time and approved by Zachary, then show on each section.
+function recognizedTranslation(lines) {
+  const text = lines.map((line) => line.text).join(" ").toLowerCase();
+  const known = Object.values(translations.leases).find((entry) =>
+    (entry.recognizeBy || []).some((phrase) => text.includes(phrase.toLowerCase())));
+  return known || null;
 }
 
 // The sample lease: a real lease a company filed publicly with the SEC,
@@ -942,7 +966,9 @@ async function readSampleLease() {
   if (!response.ok) throw new Error(`Could not load ${SAMPLE_LEASE_URL} (status ${response.status})`);
   const lines = LeaseEngine.linesFromText(await response.text());
   if (!lines.length) throw new Error("The sample lease has no text to read.");
-  return LeaseEngine.readLease(lines, library, { preview: PREVIEW });
+  const result = LeaseEngine.readLease(lines, library, { preview: PREVIEW });
+  result.translation = translations.leases.sample || null;
+  return result;
 }
 
 function renderUploadScreen() {
@@ -977,6 +1003,7 @@ function renderUploadScreen() {
     try {
       lease = await read();
       leaseIsSample = isSample;
+      leaseTranslation = lease.translation;
       status.textContent = "";
       showSplash();
     } catch (problem) {
@@ -1061,6 +1088,9 @@ async function start() {
       load("content-round-two.json"),
       LeaseEngine.loadLibrary(),
     ]);
+    // Translations are extra: if the file can't load, the page still works,
+    // with the general plain-language lines.
+    translations = await load("translations.json").catch(() => ({ leases: {} }));
     glossary = mergedGlossary();
     renderFrame();
     renderUploadScreen();

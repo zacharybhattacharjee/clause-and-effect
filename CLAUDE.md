@@ -29,6 +29,7 @@ Zachary is not a software developer. Explain every change in plain words, withou
 - `engine-check.html`: a check page for Zachary, not linked from the main page.
 - `index.html`, `round-two.js`, `round-two.css` and `content-round-two.json`: the main page, built on the engine for round 2. It shows only approved rows. With `?preview=1` it also shows draft rows, with one "Draft" note at the top. `round-two.html` only forwards old links to the main page, keeping their link settings.
 - `tools/dataset-split.json` and `tools/first-run.md`: which research-dataset leases build the rules and which are held back, and each run's results.
+- `translations.json`: section-by-section plain-English translations of the two known leases, the Boston form and the sample, written ahead of time and approved by Zachary (12/1). The main page shows them in place of the general lines when it recognizes the lease: the sample always, an upload when its text has a `recognizeBy` phrase. Keys are section numbers; "start" is the text before section 1. Never write the Boston form's own text in it, only translations.
 - `sample/sample-lease.txt`: the sample lease, the text of a real lease Healthy Extracts filed publicly with the SEC, copied as filed. "Try it with a sample lease" on the main page loads it. Never edit it.
 - `CREDITS.md`: credit for the research dataset, the public lease filings, the sample lease, and pdf.js.
 
