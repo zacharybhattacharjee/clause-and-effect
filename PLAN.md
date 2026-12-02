@@ -600,3 +600,11 @@ Zachary approved in chat:
 On the main page, the sample lease now has nothing in "couldn't sort" (65 sorted, 2 unsure) and 6 asks. The Boston form's advice is unchanged.
 - **Plain language on every sorted section (12/1).** Each clause type has a one-line plain-language summary (new "Plain-language summary" column on the Clause types sheet, 44 lines approved by Zachary). A section with no matching version shows its type's summary, so every sorted section in any uploaded lease has plain language. It says what that kind of section covers, not what a particular lease says. Sample lease: 67 of 67 sections. Boston form: 30 of 30 sorted sections.
 - **Loose cues removed (12/1, Zachary's OK).** "roof", "exterior walls" and "structural portions" no longer trigger "Good for you: the landlord fixes the roof…". In the sample they matched a tenant's repair list and a landlord duty the tenant pays for. Only "Landlord shall maintain, repair and replace" remains.
+
+### Step 19: Lines about this lease (12/1, evening)
+
+Zachary felt the plain-language lines didn't talk about the lease on screen. His choices:
+- The 44 plain-language summaries now read as full sentences about the section, such as "This section says whether you pay part of the cost of running the building…".
+- Six "Fact" lines state the lease's own numbers when the tool finds them: security deposit, your share of building costs, the space's size, the late fee, the liability insurance minimum, and holdover rent. A fact shows once, on the first section of its kind. Label-style cues, such as "Security Deposit … {amount}", also search the whole lease, because leases often keep their numbers in a summary block at the top.
+- On the sample lease, all six fill in. On the Boston form, the late-charge line fills in (1.5%). The other numbers are blank on the form.
+- Engine: {amount} must be a dollar figure and {percent} a percentage. Cue gaps allow punctuation, such as a closing quote. No existing advice line changed on the Boston form, the 20 research leases or the sample.

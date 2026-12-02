@@ -119,9 +119,17 @@ const LeaseEngine = (() => {
   // A number as leases write it: "10", "$3,000.00", "5%", or words with the
   // number in brackets, such as "ten (10)" or "Three Thousand Dollars ($3,000.00)".
   const NUMBER = "(?:(?:[a-z-]+\\s+){0,4}\\(\\s*\\$?[\\d,.]+\\s*%?\\s*\\)|\\$?\\d[\\d,.]*%?)";
+  // Two blanks are stricter (12/1): {amount} must be a dollar figure, such as
+  // "$17,466.00" or "One Hundred Dollars ($100)", and {percent} a percentage,
+  // such as "1.947%" or "one hundred fifty percent (150%)". So "Paragraph 6"
+  // is never read as an amount.
+  const AMOUNT = "(?:(?:[a-z-]+\\s+){0,6}\\(\\s*\\$[\\d,.]+\\s*\\)|\\$\\s?\\d{1,3}(?:,\\d{3})*(?:\\.\\d{2})?|\\$\\s?\\d+(?:\\.\\d{2})?)";
+  const PERCENT = "(?:(?:[a-z-]+\\s+){0,4}\\(\\s*[\\d.]+\\s*%\\s*\\)|\\d[\\d.]*\\s?%)";
+  const BLANKS = { amount: AMOUNT, percent: PERCENT };
 
   // A pattern for a cue phrase. A blank in braces, such as {days}, stands for
-  // a number, and catches it. "..." stands for up to GAP_WORDS words.
+  // a number, and catches it. "..." stands for up to GAP_WORDS words, and
+  // allows punctuation such as a closing quote or a colon before the gap.
   function cuePattern(cue) {
     const parts = forMatching(cue)
       .split(/\s*(?:\.\.\.|…)\s*/)
@@ -129,10 +137,13 @@ const LeaseEngine = (() => {
       .map((part) =>
         part
           .split(/(\{\w+\})/)
-          .map((piece) => (/^\{\w+\}$/.test(piece) ? `(${NUMBER})` : piece.split(" ").map(escapeForPattern).join("\\s+")))
+          .map((piece) => {
+            const blank = /^\{(\w+)\}$/.exec(piece);
+            return blank ? `(${BLANKS[blank[1]] || NUMBER})` : piece.split(" ").map(escapeForPattern).join("\\s+");
+          })
           .join(""),
       );
-    const gap = `(?:\\s+\\S+){0,${GAP_WORDS}}?\\s+`;
+    const gap = `(?:[^\\w\\s]*\\s+\\S+){0,${GAP_WORDS}}?[^\\w\\s]*\\s+`;
     return new RegExp(`(^|[^\\w-])(${parts.join(gap)})(?![\\w-])`);
   }
 
@@ -604,10 +615,39 @@ const LeaseEngine = (() => {
     return { ...section, status, tier, matches, otherScores: scores.slice(candidates.length, candidates.length + 3) };
   }
 
-  // Reads the whole lease: split it, then sort every section.
+  // Fact lines (versions rated "Fact") state the lease's own numbers, such as
+  // "In this lease, the security deposit is $17,466.00." Each shows once: on
+  // the first section of its type that states the number, or, when no section
+  // of that type does, on the first section of that type, using a number
+  // stated anywhere in the lease, such as a Basic Lease Information block at
+  // the top. Only a cue that starts with words, like "Security Deposit ...
+  // {amount}", is searched across the whole lease (12/1).
+  const isFact = (version) => version.rating === "Fact";
+
+  function placeFacts(sections, rows) {
+    const leaseText = forMatching(sections.map((section) => section.text).join("\n"));
+    for (const fact of rows.versions.filter(isFact)) {
+      const ofType = sections.flatMap((section) => section.matches.filter((match) => match.type.id === fact.type));
+      const holders = ofType.filter((match) => match.versions.some((found) => found.version === fact));
+      // Keep it on the first section that states it; drop repeats.
+      holders.slice(1).forEach((match) => { match.versions = match.versions.filter((found) => found.version !== fact); });
+      if (holders.length || !ofType.length) continue;
+      for (const cue of fact.cues.filter((c) => !/^\s*\{/.test(c))) {
+        const match = cuePattern(cue).exec(leaseText);
+        if (match) {
+          const found = withAskChain({ version: fact, cue, matchedText: match[2], numbers: cueNumbers(cue, match) }, rows);
+          ofType[0].versions.push(found);
+          break;
+        }
+      }
+    }
+    return sections;
+  }
+
+  // Reads the whole lease: split it, sort every section, then place facts.
   function readLease(lines, library, { preview = false } = {}) {
     const rows = usableRows(library, preview);
-    const sections = splitSections(lines).map((section) => sortSection(section, rows));
+    const sections = placeFacts(splitSections(lines).map((section) => sortSection(section, rows)), rows);
     return { sections, preview };
   }
 

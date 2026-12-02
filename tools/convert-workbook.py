@@ -31,7 +31,9 @@ NS = {
 }
 APPROVED = "Approved"
 KNOWN_STATUSES = {"Draft (Claude)", "Draft (Zachary)", APPROVED}
-RATINGS = {"worst": "Worst", "middle": "Middle", "best": "Best"}
+# "Fact" marks a line that states the lease's own number, such as the
+# security deposit. It isn't worse or better, so it never shows "Good for you".
+RATINGS = {"worst": "Worst", "middle": "Middle", "best": "Best", "fact": "Fact"}
 
 
 # ---------- Reading the workbook ----------
@@ -169,7 +171,7 @@ def convert():
             continue
         rating = RATINGS.get(r["rating"].strip().lower())
         if r["rating"] and not rating:
-            problem("Versions", r["_row"], f'{r["id"]}: rating "{r["rating"]}" isn\'t Worst, Middle or Best.')
+            problem("Versions", r["_row"], f'{r["id"]}: rating "{r["rating"]}" isn\'t Worst, Middle, Best or Fact.')
         # An example is only usable as proof when it has its own source.
         example = r["example"]
         source = r["source"] if example else ""

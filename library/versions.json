@@ -1017,6 +1017,137 @@
       "live": true
     },
     {
+      "id": "fact-deposit-amount",
+      "type": "security-deposit",
+      "cues": [
+        "Security Deposit ... {amount}"
+      ],
+      "example": "",
+      "exampleSource": "",
+      "plain": "In this lease, the security deposit is {amount}.",
+      "numbers": [
+        "amount"
+      ],
+      "rating": "Fact",
+      "tier": null,
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "",
+      "effectiveTier": 2,
+      "live": true
+    },
+    {
+      "id": "fact-cost-share",
+      "type": "operating-costs",
+      "cues": [
+        "Proportionate Share ... {percent}",
+        "Pro Rata Share ... {percent}",
+        "Tenant's Share ... {percent}"
+      ],
+      "example": "",
+      "exampleSource": "",
+      "plain": "In this lease, your share of the building's costs is {percent}.",
+      "numbers": [
+        "percent"
+      ],
+      "rating": "Fact",
+      "tier": null,
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "",
+      "effectiveTier": 1,
+      "live": true
+    },
+    {
+      "id": "fact-space-size",
+      "type": "premises",
+      "cues": [
+        "approximately {area} rentable square feet",
+        "approximately {area} square feet",
+        "containing {area} rentable square feet",
+        "containing {area} square feet"
+      ],
+      "example": "",
+      "exampleSource": "",
+      "plain": "In this lease, the space is about {area} square feet.",
+      "numbers": [
+        "area"
+      ],
+      "rating": "Fact",
+      "tier": null,
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "",
+      "effectiveTier": 3,
+      "live": true
+    },
+    {
+      "id": "fact-late-fee",
+      "type": "late-charge",
+      "cues": [
+        "late charge equal to {fee}",
+        "late charge of {fee}"
+      ],
+      "example": "",
+      "exampleSource": "",
+      "plain": "In this lease, a late payment can cost an extra {fee}.",
+      "numbers": [
+        "fee"
+      ],
+      "rating": "Fact",
+      "tier": null,
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "",
+      "effectiveTier": 2,
+      "live": true
+    },
+    {
+      "id": "fact-liability-limit",
+      "type": "insurance",
+      "cues": [
+        "per occurrence limit of at least {amount}",
+        "limits of not less than {amount} per occurrence",
+        "not less than {amount} per occurrence"
+      ],
+      "example": "",
+      "exampleSource": "",
+      "plain": "In this lease, your liability insurance must cover at least {amount} for each incident.",
+      "numbers": [
+        "amount"
+      ],
+      "rating": "Fact",
+      "tier": null,
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "",
+      "effectiveTier": 2,
+      "live": true
+    },
+    {
+      "id": "fact-holdover-rent",
+      "type": "holdover",
+      "cues": [
+        "{percent} of the monthly installment of Base Rent",
+        "{percent} of the monthly Base Rent",
+        "{percent} of the Base Rent",
+        "{percent} of the Rent"
+      ],
+      "example": "",
+      "exampleSource": "",
+      "plain": "In this lease, if you stay after it ends, your rent becomes {percent} of what you paid before.",
+      "numbers": [
+        "percent"
+      ],
+      "rating": "Fact",
+      "tier": null,
+      "status": "Approved",
+      "suggestedTier": null,
+      "tierReason": "",
+      "effectiveTier": 2,
+      "live": true
+    },
+    {
       "id": "default-landlord-remedies",
       "type": "default",
       "cues": [

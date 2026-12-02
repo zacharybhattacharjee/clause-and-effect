@@ -191,3 +191,7 @@ Main page view (approved rows only), compared with Step 16c: the GBREB form is u
 ## Step 18: final approvals (12/1)
 
 Live rows: 37 of 44 clause types, 21 of 51 versions, 8 of 25 asks. Main page view: the sample lease has 65 sorted, 2 unsure, 0 not sorted, and 6 asks. The GBREB form's sorting and advice are unchanged. Research build leases: 764 sorted, 15 unsure, 365 not sorted. Nothing that was sorted stopped being sorted.
+
+## Step 19: fact lines (12/1)
+
+Advice lines found, compared with the live engine, using the same library: no change in any section of the GBREB form, the 20 research leases (build and held-back) or the sample lease. Fact lines found (approved rows only): sample lease 6 of 6 (3,632 sq ft; 1.947%; $100.00; $17,466.00; 150%; $1,000,000). GBREB form: late fee 1.5%. 13 of the 20 research leases get at least one fact, such as space size, deposit, cost share, late fee, insurance minimum or holdover rent.
