@@ -305,6 +305,51 @@ body.reading .app-name {
   margin-bottom: 8px;
 }
 
+/* "What stands out in this lease": a white card under the notes. */
+.stands-out {
+  margin: 0 0 24px;
+  padding: 24px 28px;
+  border-radius: var(--card-radius, 24px);
+  background: var(--card, var(--white));
+}
+
+.stands-out-title {
+  margin: 0 0 8px;
+  font-size: 1.375rem;
+}
+
+.stands-out-subtitle {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+  color: var(--plum-muted);
+}
+
+.stands-out-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.stands-out-list li + li {
+  margin-top: 6px;
+}
+
+.stands-out-link {
+  white-space: nowrap;
+  color: var(--plum);
+  font-weight: 600;
+}
+
+/* A part of a grouped section, such as "4.2", in front of its translation. */
+.part-number {
+  font-weight: 700;
+  color: var(--plum);
+}
+
+.part-line + .part-line {
+  margin-top: 10px;
+}
+
 /* "In this lease, the security deposit is $17,466.00.": the lease's own
    number, a little heavier than the general line above it. */
 .fact-line {

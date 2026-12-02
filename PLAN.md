@@ -612,3 +612,9 @@ Zachary felt the plain-language lines didn't talk about the lease on screen. His
 ### Step 20: Real translations for the two demo leases (12/1, night)
 
 Zachary felt the lines said what a section is about, not what it says. Translating any upload would need AI, which the project rules out. So, his choice: a real plain-English translation of every section of the two leases in the demo, written ahead of time and approved by him. That's 31 pieces of the Boston form and 67 of the sample, stored in `translations.json`. The page shows them when it recognizes the lease. The sample is always recognized. An upload is recognized when its text contains "Greater Boston Real Estate Board", the form's footer. Every other lease keeps the general lines and fact numbers. Each draft was checked against its section's text, and heading-only sections point to their subsections. Checked: the Boston form PDF upload shows 31 of 31 translations, and the sample shows 67 of 67.
+
+### Step 21: One card per section, and "What stands out" (12/1, night)
+
+Zachary found the sample repetitive and without analysis. With his approval:
+- **One card per section.** A section's numbered parts (4.1, 4.1.1, 4.2…) join its card, so the sample goes from 67 cards to 40. There are no empty heading cards, and few repeated titles. Each part's translation and lease words show under its number. Lettered parts, such as the Boston form's 6A, stay separate, so the Boston form is unchanged at 31 cards.
+- **"What stands out in this lease"**, at the top of each version. It lists the riskiest terms found (up to 5, most serious first) and the lease's own numbers (in lease order), each linking to its card. Every line is an approved library line. A risky line is left out where the same section already gives the better version, or where a number it needs wasn't found. New wording, approved: the title and the subheadings "Risky terms" and "Key numbers".

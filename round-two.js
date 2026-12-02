@@ -151,6 +151,18 @@ function cueRange(text, matchedText) {
 // The lease's words for a section, with word meanings, and with the passages
 // that decided its versions highlighted when `highlight` is on.
 function leaseWords(section, { highlight = false } = {}) {
+  // A grouped section shows each part as its own paragraph, under its number.
+  if (section.parts) {
+    const panel = make("div", "lease-text");
+    for (const part of section.parts) {
+      const paragraph = leaseWords(part, { highlight }).firstChild;
+      if (part.number && part.number !== section.number) {
+        paragraph.prepend(make("strong", "part-number", `${part.number}${part.heading ? ` ${part.heading}` : ""}. `));
+      }
+      panel.append(paragraph);
+    }
+    return panel;
+  }
   const panel = make("div", "lease-text");
   const paragraph = make("p");
   const seen = new Set();
@@ -278,10 +290,55 @@ function sectionNumber(section) {
 const typeNames = (section) => section.matches.map((m) => m.type.name).filter(Boolean);
 
 // A section's plain title: its clause type's name, or the lease's heading.
+// A grouped section that covers several clause types, such as "4 Operating
+// Expenses" with its taxes and insurance parts, keeps the lease's heading.
 function sectionName(section) {
   const named = typeNames(section);
+  if (section.parts && named.length > 1 && section.heading) return section.heading;
   return named.length ? named.join(" or ") : sectionRef(section);
 }
+
+// ---------- One card per section ----------
+
+// Many leases split a section into numbered parts: 4, then 4.1, 4.1.1, 4.2.
+// Shown one card each, the same title repeats and a bare heading like "4
+// Operating Expenses" becomes an empty card. So each section's numbered
+// parts join their section's card (Zachary, 12/1). A lettered part, such as
+// the Boston form's 6A or 11B, stays on its own card.
+function groupSubsections(sections) {
+  const grouped = [];
+  for (const section of sections) {
+    const top = /^(\d{1,3})\.\d/.exec(section.number || "");
+    const parent = grouped[grouped.length - 1];
+    if (top && parent && parent.number === top[1]) {
+      if (!parent.parts) {
+        const own = { ...parent };
+        const matches = own.matches.map((m) => ({ ...m, versions: [...m.versions] }));
+        Object.assign(parent, { parts: own.text ? [own] : [], matches, tier: own.tier });
+      }
+      parent.parts.push(section);
+      if (section.status === "not-sorted") continue;
+      for (const match of section.matches) {
+        const same = parent.matches.find((m) => m.type.id === match.type.id);
+        if (!same) parent.matches.push({ ...match, versions: [...match.versions] });
+        else same.versions.push(...match.versions.filter((v) => !same.versions.some((s) => s.version.id === v.version.id)));
+      }
+      const tiers = [parent.tier, section.tier].filter((t) => t !== null && t !== undefined);
+      parent.tier = tiers.length ? Math.min(...tiers) : null;
+      parent.status = "sorted";
+      continue;
+    }
+    grouped.push({ ...section });
+  }
+  // A group's text is its parts' text, for anything that reads the whole.
+  for (const group of grouped.filter((g) => g.parts)) {
+    group.text = group.parts.map((part) => part.text).filter(Boolean).join("\n\n");
+  }
+  return grouped;
+}
+
+// The card's id, so "What stands out" can link to it.
+const rowId = (section) => `section-${String(section.number || "start").replace(/[^A-Za-z0-9]+/g, "-")}`;
 
 function allVersions(section) {
   return section.matches.flatMap((match) => match.versions.map((found) => ({ ...found, type: match.type })));
@@ -318,9 +375,9 @@ function meaning(section) {
   if (section.status === "unsure") box.append(make("p", "unsure-line", words.labels.unsureLine));
   // A known lease has a translation of this very section: it says what the
   // section's own words mean, so it takes the place of the general lines.
-  const translated = leaseTranslation && leaseTranslation.sections[section.number || "start"];
-  if (translated) {
-    box.append(make("p", "meaning-line translation-line", translated));
+  const translated = translationLines(section);
+  if (translated.length) {
+    box.append(...translated);
     return box;
   }
   const isFact = (found) => found.version.rating === "Fact";
@@ -401,6 +458,7 @@ function askBullets(section) {
 // B, plain checklist: a short row with a hairline, and two text links.
 function checklistRow(section) {
   const row = make("article", "row checklist-row");
+  row.id = rowId(section);
   const top = make("div", "row-top");
   top.append(make("h3", "row-title", sectionName(section)));
   if (hasFlag(section)) top.append(make("span", "flag-mark", words.labels.flag));
@@ -417,6 +475,7 @@ function checklistRow(section) {
 // the lease's words instead.
 function annotatedRow(section) {
   const row = make("article", "row annotated-row");
+  row.id = rowId(section);
   const page = make("div", "lease-page");
   const title = make("h3", "row-title", sectionName(section));
   const explained = meaning(section);
@@ -439,6 +498,7 @@ function annotatedRow(section) {
 // C, summary first: one line per section that opens for more.
 function summaryRow(section) {
   const row = make("article", "row summary-row");
+  row.id = rowId(section);
   const panel = make("div", "summary-detail");
   appendAll(panel, make("p", "row-ref", sectionNumber(section)), meaning(section), askBullets(section));
   const text = leaseWords(section);
@@ -463,14 +523,29 @@ function summaryRow(section) {
 // Sections the tool couldn't sort: a name, and the lease's words one click away.
 function unsortedRow(section) {
   const row = make("article", "row unsorted-row");
+  row.id = rowId(section);
   const text = leaseWords(section);
   const links = make("div", "row-links");
   links.append(toggle(words.labels.showLeaseWords, words.labels.hideLeaseWords, text));
   // A known lease's translation explains even a section the tool couldn't sort.
-  const translated = leaseTranslation && leaseTranslation.sections[section.number || "start"];
-  const explained = translated ? make("p", "meaning-line translation-line", translated) : null;
-  appendAll(row, make("h3", "row-title", sectionRef(section)), explained, links, text);
+  appendAll(row, make("h3", "row-title", sectionRef(section)), ...translationLines(section), links, text);
   return row;
+}
+
+// The translation lines for a section of a known lease. A grouped section
+// lists each part's translation under its number, such as "4.2".
+function translationLines(section) {
+  if (!leaseTranslation) return [];
+  const lookup = (s) => leaseTranslation.sections[s.number || "start"];
+  if (!section.parts) {
+    const one = lookup(section);
+    return one ? [make("p", "meaning-line translation-line", one)] : [];
+  }
+  return section.parts.filter(lookup).map((part) => {
+    const line = make("p", "meaning-line translation-line part-line");
+    line.append(make("span", "part-number", part.number || ""), " ", lookup(part));
+    return line;
+  });
 }
 
 // ---------- A version ----------
@@ -500,6 +575,58 @@ function versionNotes(version) {
   return notes;
 }
 
+// "What stands out in this lease": the riskiest terms the tool found, most
+// serious first, then the lease's own numbers, each linking to its card
+// (Zachary, 12/1). Every line is an approved line from the library. A risky
+// line is left out where the same section already gives the better version,
+// or where a number it needs wasn't found.
+const STANDS_OUT_LIMIT = 5;
+
+function standsOut() {
+  const { sorted } = LeaseEngine.inTierOrder(lease.sections);
+  const risky = [];
+  const facts = [];
+  const seen = new Set();
+  for (const section of sorted) {
+    const found = allVersions(section);
+    for (const item of found) {
+      if (seen.has(item.version.id)) continue;
+      const text = sentence(item.version.plain, item.numbers);
+      if (item.version.rating === "Fact") {
+        seen.add(item.version.id);
+        facts.push({ section, text });
+        continue;
+      }
+      if (item.version.rating !== "Worst" || text.includes(words.labels.blankNumber)) continue;
+      const betterHere = item.ask && item.ask.askFor && found.some((f) => f.version.id === item.ask.askFor);
+      if (betterHere) continue;
+      seen.add(item.version.id);
+      risky.push({ section, text });
+    }
+  }
+  if (!risky.length && !facts.length) return null;
+
+  const box = make("section", "stands-out");
+  box.append(make("h2", "stands-out-title", words.labels.standsOutTitle));
+  const list = (title, items) => {
+    if (!items.length) return;
+    const ul = make("ul", "stands-out-list");
+    for (const { section, text } of items) {
+      const li = make("li");
+      const link = make("a", "stands-out-link", sectionNumber(section));
+      link.href = `#${rowId(section)}`;
+      li.append(text, " ", link);
+      ul.append(li);
+    }
+    box.append(make("h3", "stands-out-subtitle", title), ul);
+  };
+  list(words.labels.riskyTerms, risky.slice(0, STANDS_OUT_LIMIT));
+  // Numbers read in lease order: the space, then rent and costs, and so on.
+  const order = (item) => lease.sections.indexOf(item.section);
+  list(words.labels.keyNumbers, facts.sort((a, b) => order(a) - order(b)));
+  return box;
+}
+
 // Summary first opens with three counts: two tiers and the asks.
 function summaryCounts() {
   const { sorted } = LeaseEngine.inTierOrder(lease.sections);
@@ -525,6 +652,7 @@ function renderVersion(letter) {
   const heading = make("h2", "version-heading", version.name);
   heading.tabIndex = -1;
   view.append(heading, make("p", "version-description", version.description), versionNotes(letter));
+  appendAll(view, standsOut());
   if (letter === "C") view.append(summaryCounts());
 
   const rowFor = { A: annotatedRow, B: checklistRow, C: summaryRow }[letter];
@@ -944,6 +1072,7 @@ async function readLease(file) {
   if (!lines.some((line) => line.text.trim())) throw new Error("The PDF has no text to read.");
   const result = LeaseEngine.readLease(lines, library, { preview: PREVIEW });
   result.translation = recognizedTranslation(lines);
+  result.sections = groupSubsections(result.sections);
   return result;
 }
 
@@ -968,6 +1097,7 @@ async function readSampleLease() {
   if (!lines.length) throw new Error("The sample lease has no text to read.");
   const result = LeaseEngine.readLease(lines, library, { preview: PREVIEW });
   result.translation = translations.leases.sample || null;
+  result.sections = groupSubsections(result.sections);
   return result;
 }
 
