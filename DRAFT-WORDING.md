@@ -761,3 +761,7 @@ Zachary chose real translations for the two leases in the demo: the Boston form 
 | Exhibit E | Building rules you, your staff and visitors must follow. Among them: no smoking or vaping in or around the space; no outdoor storage, A-frame signs, auctions or sidewalk sales; no animals except service animals; no stored or RV vehicles, and disabled or improperly parked ones are towed within 24 hours at your cost. You must handle your own pest control and trash, keep fats, oils and grease out of drains, and report defects promptly or pay for the damage. |
 | Exhibit F | Paragraph 32 names the only brokers: Jarrad Katz and Galit Kimerling-Moreau of MDL Group, who represented the landlord, and whom the landlord pays under a separate agreement. If any other broker one side dealt with claims a fee, that side covers the other's costs. |
 | Exhibit H | A filled-in questionnaire about hazardous materials, in which you describe your use (office, warehouse and distribution of health products) and answer No to using hazardous materials, certified as true by your signer. |
+
+## "What stands out" box (12/1, night)
+
+**Approved by Zachary in chat on 12/1:** `labels.standsOutTitle` "What stands out in this lease", `labels.riskyTerms` "Risky terms", `labels.keyNumbers` "Key numbers" (in `content-round-two.json`).
